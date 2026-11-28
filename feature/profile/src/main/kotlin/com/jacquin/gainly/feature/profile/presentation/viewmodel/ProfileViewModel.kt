@@ -38,6 +38,7 @@ class ProfileViewModel @Inject constructor(
     fun onEvent(event: ProfileEvent) {
         when (event) {
             ProfileEvent.SignOutClicked -> signOut()
+            ProfileEvent.OnAccountSettingsClicked -> onAccountSettingsClicked()
         }
     }
 
@@ -82,6 +83,12 @@ class ProfileViewModel @Inject constructor(
                     _effects.send(ProfileEffect.ShowMessage(message))
                 }
             }
+        }
+    }
+
+    private fun onAccountSettingsClicked() {
+        viewModelScope.launch {
+            _effects.send(ProfileEffect.NavigateToAccountSettings)
         }
     }
 }

@@ -36,6 +36,7 @@ import com.jacqulin.gainly.core.designsystem.theme.GrayTextColor
 
 @Composable
 fun ProfileScreenRoute(
+    onAccountSettingsClick: () -> Unit,
     viewModel: ProfileViewModel = hiltViewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -44,6 +45,7 @@ fun ProfileScreenRoute(
         viewModel.effects.collect { effect ->
             when (effect) {
                 is ProfileEffect.ShowMessage -> Unit
+                is ProfileEffect.NavigateToAccountSettings -> onAccountSettingsClick()
             }
         }
     }
@@ -75,7 +77,9 @@ fun ProfileScreen(
         Spacer(modifier = Modifier.height(16.dp))
 
         SettingsCard(
-            onAccountClick = {},
+            onAccountClick = {
+                onEvent(ProfileEvent.OnAccountSettingsClicked)
+            },
             onNotificationClick = {},
             onConfidentialityClick = {},
             onHelpClick = {}

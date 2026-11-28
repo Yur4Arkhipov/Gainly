@@ -3,6 +3,8 @@ package com.jacqulin.gainly.navigation
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.navigation.compose.NavHost
+import com.jacquin.gainly.feature.profile.navigation.accountSettingsScreen
+import com.jacquin.gainly.feature.profile.navigation.navigateToAccountSettings
 import com.jacquin.gainly.feature.profile.navigation.profileSection
 import com.jacqulin.gainly.feature.friends.navigation.addFriendsScreen
 import com.jacqulin.gainly.feature.friends.navigation.FriendsBaseRoute
@@ -48,8 +50,12 @@ fun MainNavHost(
 
         }
 
-        profileSection {
-
+        profileSection(
+            onNavigateToAccountSettings = navController::navigateToAccountSettings
+        ) {
+            accountSettingsScreen(
+                onBackClick = navController::popBackStack
+            )
         }
 
         workoutSection(
