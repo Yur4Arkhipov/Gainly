@@ -1,4 +1,4 @@
-package com.jacqulin.gainly.core.data.auth
+package com.jacqulin.gainly.core.datastore.model
 
 import androidx.datastore.preferences.core.stringPreferencesKey
 

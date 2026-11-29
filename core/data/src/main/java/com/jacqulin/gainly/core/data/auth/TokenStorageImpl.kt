@@ -1,12 +1,13 @@
 package com.jacqulin.gainly.core.data.auth
 
+import com.jacqulin.gainly.core.datastore.AuthTokenDataStore
 import com.jacqulin.gainly.core.model.AuthData
 import jakarta.inject.Inject
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 
 class TokenStorageImpl @Inject constructor(
-    private val tokenDataStore: TokenDataStore,
+    private val tokenDataStore: AuthTokenDataStore,
 ) : TokenStorage {
 
     override val tokens: Flow<AuthData?> = combine(

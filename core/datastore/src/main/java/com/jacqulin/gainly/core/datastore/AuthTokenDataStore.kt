@@ -1,28 +1,21 @@
-package com.jacqulin.gainly.core.data.auth
+package com.jacqulin.gainly.core.datastore
 
-import android.content.Context
 import android.util.Log
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
-import androidx.datastore.preferences.preferencesDataStore
+import com.jacqulin.gainly.core.datastore.model.TokenKeys
 import com.jacqulin.gainly.core.model.AuthData
-import dagger.hilt.android.qualifiers.ApplicationContext
-import jakarta.inject.Inject
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
+import javax.inject.Inject
 
-class TokenDataStore @Inject constructor(
-    @ApplicationContext private val context: Context,
+class AuthTokenDataStore @Inject constructor(
+    private val dataStore: DataStore<Preferences>
 ) {
-
-    companion object {
-        private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "auth_preferences")
-    }
-
     suspend fun saveTokens(authData: AuthData) {
         try {
-            context.dataStore.edit { preferences ->
+            dataStore.edit { preferences ->
                 preferences[TokenKeys.ACCESS_TOKEN] = authData.accessToken
                 preferences[TokenKeys.REFRESH_TOKEN] = authData.refreshToken
             }
@@ -32,19 +25,19 @@ class TokenDataStore @Inject constructor(
         }
     }
 
-    val accessTokenFlow: Flow<String?> = context.dataStore.data
+    val accessTokenFlow: Flow<String?> = dataStore.data
         .map { preferences ->
             preferences[TokenKeys.ACCESS_TOKEN]
         }
 
-    val refreshTokenFlow: Flow<String?> = context.dataStore.data
+    val refreshTokenFlow: Flow<String?> = dataStore.data
         .map { preferences ->
             preferences[TokenKeys.REFRESH_TOKEN]
         }
 
     suspend fun clearTokens() {
         try {
-            context.dataStore.edit { preferences ->
+            dataStore.edit { preferences ->
                 preferences.clear()
             }
             Log.d("TokenDataStore", "Tokens cleared successfully")
