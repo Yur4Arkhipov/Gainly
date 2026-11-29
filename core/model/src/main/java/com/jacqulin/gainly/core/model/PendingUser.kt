@@ -1,6 +1,6 @@
-package com.jacqulin.gainly.core.domain.model.friends
+package com.jacqulin.gainly.core.model
 
-data class PendingUserData(
+data class PendingUser(
     val friendshipId: String,
     val fromUserId: String,
     val fromUsername: String

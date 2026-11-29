@@ -1,6 +1,6 @@
-package com.jacqulin.gainly.core.domain.model.friends
+package com.jacqulin.gainly.core.model
 
-data class UserData(
+data class User(
     val userId: String,
     val username: String,
     val registrationDate: String,

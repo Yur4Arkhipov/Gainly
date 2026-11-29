@@ -5,20 +5,20 @@ import androidx.credentials.CredentialManager
 import com.jacqulin.gainly.core.data.local.dao.FriendDao
 import com.jacqulin.gainly.core.data.local.dao.WorkoutDao
 import com.jacqulin.gainly.core.data.remote.service.AuthApiService
-import com.jacqulin.gainly.core.data.remote.service.FriendsApiService
 import com.jacqulin.gainly.core.data.repository.AuthRepositoryImpl
-import com.jacqulin.gainly.core.data.repository.FriendsRepositoryImpl
 import com.jacqulin.gainly.core.data.repository.TimeProviderImpl
 import com.jacqulin.gainly.core.data.repository.api.AvatarRepository
+import com.jacqulin.gainly.core.data.repository.api.FriendsRepository
 import com.jacqulin.gainly.core.data.repository.api.UserProfileRepository
 import com.jacqulin.gainly.core.data.repository.api.WorkoutRepository
 import com.jacqulin.gainly.core.data.repository.impl.AvatarRepositoryImpl
+import com.jacqulin.gainly.core.data.repository.impl.FriendsRepositoryImpl
 import com.jacqulin.gainly.core.data.repository.impl.UserProfileRepositoryImpl
 import com.jacqulin.gainly.core.data.repository.impl.WorkoutRepositoryImpl
 import com.jacqulin.gainly.core.domain.repository.AuthRepository
-import com.jacqulin.gainly.core.domain.repository.FriendsRepository
 import com.jacqulin.gainly.core.domain.repository.TimeProvider
 import com.jacqulin.gainly.core.network.source.api.AvatarNetworkDataSource
+import com.jacqulin.gainly.core.network.source.api.FriendsNetworkDataSource
 import com.jacqulin.gainly.core.network.source.api.ProfileNetworkDataSource
 import com.jacqulin.gainly.core.network.source.api.WorkoutNetworkDataSource
 import dagger.Module
@@ -50,10 +50,10 @@ object RepositoryModule {
     @Provides
     @Singleton
     fun provideFriendsRepository(
-        api: FriendsApiService,
+        networkDataSource: FriendsNetworkDataSource,
         friendDao: FriendDao,
     ): FriendsRepository {
-        return FriendsRepositoryImpl(api, friendDao)
+        return FriendsRepositoryImpl(networkDataSource, friendDao)
     }
 
     @Provides
