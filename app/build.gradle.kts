@@ -137,9 +137,6 @@ dependencies {
     implementation("com.squareup.okhttp3:okhttp:$okhttp_version")
     implementation("com.squareup.okhttp3:logging-interceptor:$okhttp_version")
 
-    //Datastore
-    implementation(libs.androidx.datastore.preferences)
-
     // Hilt, hilt navigation
     implementation(libs.hilt.android)
     implementation(libs.androidx.hilt.navigation.compose)

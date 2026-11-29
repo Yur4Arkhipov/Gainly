@@ -6,7 +6,7 @@ import com.jacqulin.gainly.core.data.auth.TokenStorage
 import com.jacqulin.gainly.core.data.auth.TokenStorageImpl
 import com.jacqulin.gainly.core.data.auth.TokenValidator
 import com.jacqulin.gainly.core.data.repository.api.AuthRepository
-import com.jacqulin.gainly.core.datastore.AuthTokenDataStore
+import com.jacqulin.gainly.core.datastore.AuthTokensDataStore
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -18,7 +18,7 @@ import javax.inject.Singleton
 object AuthModule {
 
     @Provides
-    fun provideTokenStorage(tokenDataStore: AuthTokenDataStore) : TokenStorage {
+    fun provideTokenStorage(tokenDataStore: AuthTokensDataStore) : TokenStorage {
         return TokenStorageImpl(tokenDataStore)
     }
 

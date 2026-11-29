@@ -49,7 +49,7 @@ dependencies {
     ksp(libs.hilt.android.compiler)
 
     //Datastore
-    implementation(libs.androidx.datastore.preferences)
+    implementation(libs.datastore.preferences)
 
     // For jwt token decode
     implementation(libs.jwtdecode)

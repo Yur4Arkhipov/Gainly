@@ -1,27 +1,25 @@
 package com.jacqulin.gainly.core.data.auth
 
-import com.jacqulin.gainly.core.datastore.AuthTokenDataStore
+import com.jacqulin.gainly.core.datastore.AuthTokensDataStore
 import com.jacqulin.gainly.core.model.AuthData
 import jakarta.inject.Inject
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.map
 
 class TokenStorageImpl @Inject constructor(
-    private val tokenDataStore: AuthTokenDataStore,
+    private val tokenDataStore: AuthTokensDataStore,
 ) : TokenStorage {
 
-    override val tokens: Flow<AuthData?> = combine(
-        tokenDataStore.accessTokenFlow,
-        tokenDataStore.refreshTokenFlow,
-    ) { access, refresh->
-        if (access == null || refresh == null) null
-        else AuthData(access, refresh)
-    }
+    override val tokens: Flow<AuthData> =
+        tokenDataStore.authTokensFlow.map { (access, refresh) ->
+            AuthData(access, refresh)
+        }
+
     override suspend fun saveTokens(data: AuthData) {
-        tokenDataStore.saveTokens(data)
+        tokenDataStore.saveAuthTokens(data)
     }
 
     override suspend fun clearTokens() {
-        tokenDataStore.clearTokens()
+        tokenDataStore.clearAuthTokens()
     }
 }

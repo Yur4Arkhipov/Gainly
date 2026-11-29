@@ -56,7 +56,7 @@ dependencies {
     implementation(libs.androidx.navigation.compose)
 
     //Datastore
-    implementation(libs.androidx.datastore.preferences)
+    implementation(libs.datastore.preferences)
 
     // Serialization
     implementation(libs.kotlinx.serialization.json)
