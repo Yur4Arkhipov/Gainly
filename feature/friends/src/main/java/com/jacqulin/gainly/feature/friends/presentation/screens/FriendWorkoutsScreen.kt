@@ -16,8 +16,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.jacqulin.gainly.core.designsystem.theme.GainlyTheme
 import com.jacqulin.gainly.core.designsystem.theme.LightGrayColor
 import com.jacqulin.gainly.core.designsystem.theme.White
-import com.jacqulin.gainly.core.domain.model.workout.Exercise
-import com.jacqulin.gainly.core.domain.model.workout.Workout
+import com.jacqulin.gainly.core.model.Exercise
+import com.jacqulin.gainly.core.model.Workout
 import com.jacqulin.gainly.feature.friends.presentation.components.FriendWorkoutsTopBar
 import com.jacqulin.gainly.feature.friends.presentation.components.WorkoutsSection
 import com.jacqulin.gainly.feature.friends.presentation.model.FriendWorkoutsUiState

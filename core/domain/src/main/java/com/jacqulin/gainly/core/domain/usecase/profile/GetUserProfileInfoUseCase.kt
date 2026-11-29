@@ -1,7 +1,7 @@
 package com.jacqulin.gainly.core.domain.usecase.profile
 
-import com.jacqulin.gainly.core.domain.auth.TokenStorage
-import com.jacqulin.gainly.core.domain.repository.UserProfileRepository
+import com.jacqulin.gainly.core.data.auth.TokenStorage
+import com.jacqulin.gainly.core.data.repository.api.UserProfileRepository
 import com.jacqulin.gainly.core.model.UserProfile
 import com.jacqulin.gainly.core.util.Result
 import com.jacqulin.gainly.core.util.errors.AppError

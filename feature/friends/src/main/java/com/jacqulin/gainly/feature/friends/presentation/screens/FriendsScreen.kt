@@ -25,13 +25,13 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.jacqulin.gainly.core.designsystem.component.FloatingBottomBarScrollPadding
 import com.jacqulin.gainly.core.designsystem.theme.GainlyFontFamily
 import com.jacqulin.gainly.core.designsystem.theme.GainlyTheme
-import com.jacqulin.gainly.core.designsystem.component.FloatingBottomBarScrollPadding
 import com.jacqulin.gainly.core.designsystem.theme.GrayBackgroundMain
 import com.jacqulin.gainly.core.designsystem.theme.GrayTextColor
 import com.jacqulin.gainly.core.designsystem.theme.TextBlackColor
-import com.jacqulin.gainly.core.domain.model.friends.FriendData
+import com.jacqulin.gainly.core.model.Friend
 import com.jacqulin.gainly.feature.friends.presentation.components.FriendRow
 import com.jacqulin.gainly.feature.friends.presentation.components.FriendsTopBar
 import com.jacqulin.gainly.feature.friends.presentation.model.FriendsEffect
@@ -189,9 +189,9 @@ fun FriendsScreenPreview() {
         FriendsScreen(
             state = FriendsUiState(
                 friends = listOf(
-                    FriendData(userId = "1", username = "Иван Иванов", registrationDate = ""),
-                    FriendData(userId = "2", username = "Мария Петрова", registrationDate = ""),
-                    FriendData(userId = "3", username = "Alex", registrationDate = ""),
+                    Friend(userId = "1", username = "Иван Иванов", registrationDate = ""),
+                    Friend(userId = "2", username = "Мария Петрова", registrationDate = ""),
+                    Friend(userId = "3", username = "Alex", registrationDate = ""),
                 ),
             ),
             onEvent = {},

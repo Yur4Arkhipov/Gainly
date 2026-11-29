@@ -47,8 +47,8 @@ import com.jacqulin.gainly.core.designsystem.theme.GoogleSansFontFamily
 import com.jacqulin.gainly.core.designsystem.theme.GrayIconColor
 import com.jacqulin.gainly.core.designsystem.theme.GrayTextColor
 import com.jacqulin.gainly.core.designsystem.theme.LightGrayColor
-import com.jacqulin.gainly.core.domain.model.workout.Exercise
-import com.jacqulin.gainly.core.domain.model.workout.Set
+import com.jacqulin.gainly.core.model.Exercise
+import com.jacqulin.gainly.core.model.Set
 
 @Composable
 fun WorkoutCard(

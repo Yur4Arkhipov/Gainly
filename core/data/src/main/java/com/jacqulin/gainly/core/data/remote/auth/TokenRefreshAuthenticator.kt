@@ -1,5 +1,7 @@
+/*
 package com.jacqulin.gainly.core.data.remote.auth
 
+import com.jacqulin.gainly.core.data.auth.TokenStorage
 import com.jacqulin.gainly.core.domain.auth.TokenRefresher
 import com.jacqulin.gainly.core.domain.auth.TokenStorage
 import kotlinx.coroutines.flow.firstOrNull
@@ -11,13 +13,15 @@ import okhttp3.Route
 import java.util.concurrent.locks.ReentrantLock
 import kotlin.concurrent.withLock
 
+*/
 /**
  * Auto-refresh access token при 401 и повтор запроса.
  *
  * Важно: refresh делается через [TokenRefresher], который ходит в AuthApiService.
  * В данном проекте AuthApiService не требует Bearer и принимает refreshToken в body,
  * поэтому рекурсии из-за отсутствия access токена быть не должно.
- */
+ *//*
+
 class TokenRefreshAuthenticator(
     private val tokenStorage: TokenStorage,
     private val tokenRefresher: TokenRefresher,
@@ -81,3 +85,4 @@ class TokenRefreshAuthenticator(
     }
 }
 
+*/

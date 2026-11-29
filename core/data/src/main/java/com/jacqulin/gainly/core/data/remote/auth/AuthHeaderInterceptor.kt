@@ -1,15 +1,18 @@
+/*
 package com.jacqulin.gainly.core.data.remote.auth
 
-import com.jacqulin.gainly.core.domain.auth.TokenStorage
+import com.jacqulin.gainly.core.data.auth.TokenStorage
 import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.runBlocking
 import okhttp3.Interceptor
 import okhttp3.Response
 
+*/
 /**
  * Добавляет заголовок Authorization: Bearer <accessToken> ко всем запросам,
  * кроме эндпоинтов авторизации (login/register/refresh и т.п.).
- */
+ *//*
+
 class AuthHeaderInterceptor(
     private val tokenStorage: TokenStorage,
 ) : Interceptor {
@@ -44,3 +47,4 @@ class AuthHeaderInterceptor(
     }
 }
 
+*/

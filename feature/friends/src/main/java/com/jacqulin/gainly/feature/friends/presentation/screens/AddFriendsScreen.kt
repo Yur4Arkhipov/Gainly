@@ -37,7 +37,7 @@ import com.jacqulin.gainly.core.designsystem.theme.GrayBackgroundMain
 import com.jacqulin.gainly.core.designsystem.theme.LightBlackTextColor
 import com.jacqulin.gainly.core.designsystem.theme.TextBlackColor
 import com.jacqulin.gainly.core.designsystem.theme.VeryLightGrayColor
-import com.jacqulin.gainly.core.domain.model.friends.UserData
+import com.jacqulin.gainly.core.model.User
 import com.jacqulin.gainly.feature.friends.presentation.components.FriendRow
 import com.jacqulin.gainly.feature.friends.presentation.components.FriendsTopBar
 import com.jacqulin.gainly.feature.friends.presentation.model.AddFriendsEffect
@@ -204,20 +204,20 @@ private fun AddFriendsScreenContentPreview() {
             state = AddFriendsUiState(
                 searchQuery = "alex",
                 searchResult = listOf(
-                    UserData(
+                    User(
                         userId = "1",
                         username = "alex_dev",
                         registrationDate = "12.03.2025",
                         isRequestSent = false
                     ),
-                    UserData(
+                    User(
                         userId = "2",
                         username = "alex_fit",
                         registrationDate = "18.05.2025",
                         isRequestSent = true,
                         friendshipId = "request_101"
                     ),
-                    UserData(
+                    User(
                         userId = "3",
                         username = "alex_workout",
                         registrationDate = "02.07.2025"
@@ -236,13 +236,13 @@ private fun AddFriendsPendingPreview() {
         AddFriendsScreenContent(
             state = AddFriendsUiState(
                 pendingUsers = listOf(
-                    UserData(
+                    User(
                         userId = "1",
                         username = "maria_fit",
                         registrationDate = "",
                         friendshipId = "friendship_101"
                     ),
-                    UserData(
+                    User(
                         userId = "2",
                         username = "john_workout",
                         registrationDate = "",

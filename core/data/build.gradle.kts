@@ -36,10 +36,9 @@ android {
 }
 
 dependencies {
-
-    implementation(project(":core:domain"))
     implementation(project(":core:util"))
     implementation(project(":core:model"))
+    implementation(project(":core:network"))
 
     implementation(libs.retrofit)
     implementation(libs.retrofit2.converter.gson)

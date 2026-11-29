@@ -65,7 +65,7 @@ fun SettingsCard(
             SettingsItemRow(
                 icon = painterResource(R.drawable.ic_profile_card),
                 title = "Аккаунт",
-                subtitle = "Вход и удаление профиля",
+                subtitle = "Настройки профиля",
                 onClick = onAccountClick
             )
             SettingsItemRow(

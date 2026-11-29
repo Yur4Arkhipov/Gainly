@@ -1,7 +1,6 @@
 package com.jacqulin.gainly.core.data.auth
 
-import com.jacqulin.gainly.core.domain.auth.TokenStorage
-import com.jacqulin.gainly.core.domain.model.AuthData
+import com.jacqulin.gainly.core.model.AuthData
 import jakarta.inject.Inject
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine

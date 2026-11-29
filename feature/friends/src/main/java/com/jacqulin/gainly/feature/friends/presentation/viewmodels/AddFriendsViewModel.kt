@@ -90,7 +90,7 @@ class AddFriendsViewModel @Inject constructor(
 
                     when (val result = getUsersUseCase(query)) {
                         is Result.Success -> {
-                            emit(result.data.users)
+                            emit(result.data)
                             Log.d("AddFriendsViewModel", "Success: ${result.data}")
                         }
 

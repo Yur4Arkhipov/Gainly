@@ -1,0 +1,43 @@
+package com.jacqulin.gainly.core.network.service
+
+import com.jacqulin.gainly.core.network.dto.friends.FriendDto
+import com.jacqulin.gainly.core.network.dto.friends.PendingUserDto
+import com.jacqulin.gainly.core.network.dto.friends.UserDto
+import retrofit2.http.GET
+import retrofit2.http.Header
+import retrofit2.http.POST
+import retrofit2.http.Path
+import retrofit2.http.Query
+
+internal interface FriendsApiService {
+
+    @GET("auth/api/friends/list")
+    suspend fun getFriends(
+        @Header("Authorization") accessToken: String
+    ): List<FriendDto>
+
+    @GET("auth/api/friends/get-users")
+    suspend fun getUsers(
+        @Header("Authorization") accessToken: String,
+        @Query("nickname") nickname: String
+    ): List<UserDto>
+
+
+    @POST("auth/api/friends/send-request-by-username/{friendUsername}")
+    suspend fun sendFriendshipRequest(
+        @Header("Authorization") accessToken: String,
+        @Path("friendUsername") nickname: String
+    )
+
+    @GET("auth/api/friends/pending")
+    suspend fun getPendingUsers(
+        @Header("Authorization") accessToken: String
+    ): List<PendingUserDto>
+
+    @POST("auth/api/friends/respond/{friendshipId}")
+    suspend fun respondForPendingUser(
+        @Header("Authorization") accessToken: String,
+        @Path("friendshipId") friendshipId: String,
+        @Query("accept") accept: Boolean
+    )
+}
