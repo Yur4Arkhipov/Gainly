@@ -1,6 +1,6 @@
 package com.jacqulin.gainly.feature.friends.presentation.model
 
-import com.jacqulin.gainly.core.domain.model.workout.Workout
+import com.jacqulin.gainly.core.model.Workout
 
 data class FriendWorkoutsUiState(
     val username: String = "",

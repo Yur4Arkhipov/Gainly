@@ -79,7 +79,7 @@ class FriendsViewModel @Inject constructor(
         viewModelScope.launch {
             when (val result = getFriendsUseCase()) {
                 is Result.Success -> {
-                    _uiState.update { it.copy(friends = result.data.friends) }
+                    _uiState.update { it.copy(friends = result.data) }
                 }
                 is Result.Error -> {
                     // Error loading friends

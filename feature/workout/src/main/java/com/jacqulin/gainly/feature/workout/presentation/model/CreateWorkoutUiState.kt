@@ -2,8 +2,9 @@ package com.jacqulin.gainly.feature.workout.presentation.model
 
 import androidx.compose.ui.graphics.Color
 import com.jacqulin.gainly.core.designsystem.theme.BlueWorkoutColor
-import com.jacqulin.gainly.core.domain.model.workout.Exercise
-import com.jacqulin.gainly.core.domain.model.workout.Workout
+import com.jacqulin.gainly.core.model.Exercise
+import com.jacqulin.gainly.core.model.Workout
+import com.jacqulin.gainly.core.model.Set as WorkoutSet
 import com.jacqulin.gainly.feature.workout.presentation.util.toWorkoutDateTime
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
@@ -52,7 +53,7 @@ internal fun CreateWorkoutUiState.Content.toDomain(): Workout {
             Exercise(
                 title = exercise.title.trim(),
                 sets = exercise.sets.map { set ->
-                    com.jacqulin.gainly.core.domain.model.workout.Set(
+                    WorkoutSet(
                         reps = set.reps,
                         weight = set.weight,
                         isOwnWeight = exercise.isBodyWeight

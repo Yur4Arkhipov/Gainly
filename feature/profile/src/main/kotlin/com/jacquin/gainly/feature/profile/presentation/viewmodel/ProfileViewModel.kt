@@ -2,22 +2,22 @@ package com.jacquin.gainly.feature.profile.presentation.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.jacqulin.gainly.core.domain.usecase.auth.ClearTokensUseCase
-import com.jacqulin.gainly.core.domain.usecase.auth.LogoutUseCase
-import com.jacqulin.gainly.core.util.Result
-import com.jacqulin.gainly.core.util.errors.ErrorUiMapper
 import com.jacquin.gainly.feature.profile.presentation.model.ProfileEffect
 import com.jacquin.gainly.feature.profile.presentation.model.ProfileEvent
 import com.jacquin.gainly.feature.profile.presentation.model.ProfileUiState
+import com.jacqulin.gainly.core.domain.usecase.auth.api.ClearTokensUseCase
+import com.jacqulin.gainly.core.domain.usecase.auth.api.LogoutUseCase
 import com.jacqulin.gainly.core.domain.usecase.profile.GetUserProfileInfoUseCase
+import com.jacqulin.gainly.core.util.Result
+import com.jacqulin.gainly.core.util.errors.ErrorUiMapper
 import dagger.hilt.android.lifecycle.HiltViewModel
-import javax.inject.Inject
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 @HiltViewModel
 class ProfileViewModel @Inject constructor(

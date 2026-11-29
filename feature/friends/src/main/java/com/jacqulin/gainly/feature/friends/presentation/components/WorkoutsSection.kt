@@ -9,10 +9,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.jacqulin.gainly.core.designsystem.theme.GainlyTheme
-import com.jacqulin.gainly.core.domain.model.workout.Exercise
-import com.jacqulin.gainly.core.domain.model.workout.Workout
+import com.jacqulin.gainly.core.model.Exercise
+import com.jacqulin.gainly.core.model.Set
+import com.jacqulin.gainly.core.model.Workout
 import com.jacqulin.gainly.feature.friends.presentation.model.WorkoutsUiState
-import com.jacqulin.gainly.core.domain.model.workout.Set
 
 @Composable
 fun WorkoutsSection(

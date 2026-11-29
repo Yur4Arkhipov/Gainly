@@ -5,11 +5,11 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.jacqulin.gainly.core.domain.model.AuthData
-import com.jacqulin.gainly.core.domain.usecase.auth.SendCodeToEmailUseCase
-import com.jacqulin.gainly.core.domain.usecase.auth.SaveTokensUseCase
-import com.jacqulin.gainly.core.domain.usecase.auth.SignUpUseCase
-import com.jacqulin.gainly.core.domain.usecase.auth.VerifyCodeUseCase
+import com.jacqulin.gainly.core.domain.usecase.auth.api.SaveTokensUseCase
+import com.jacqulin.gainly.core.domain.usecase.auth.api.SendCodeToEmailUseCase
+import com.jacqulin.gainly.core.domain.usecase.auth.api.SignUpUseCase
+import com.jacqulin.gainly.core.domain.usecase.auth.api.VerifyCodeUseCase
+import com.jacqulin.gainly.core.model.AuthData
 import com.jacqulin.gainly.core.util.Result
 import com.jacqulin.gainly.core.util.UiState
 import com.jacqulin.gainly.core.util.errors.ErrorContext

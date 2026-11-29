@@ -17,7 +17,7 @@ import androidx.compose.ui.unit.sp
 import com.jacqulin.gainly.core.designsystem.extensions.fadeScrollableVerticalEdges
 import com.jacqulin.gainly.core.designsystem.theme.GoogleSansFontFamily
 import com.jacqulin.gainly.core.designsystem.theme.LightGrayColor
-import com.jacqulin.gainly.core.domain.model.workout.Workout
+import com.jacqulin.gainly.core.model.Workout
 
 @Composable
 fun TrainingSection(

@@ -16,7 +16,7 @@ internal data class UserProfileDto(
     val registrationDate: String
 )
 
-fun UserProfileDto.toDomain(): UserProfile {
+internal fun UserProfileDto.toDomain(): UserProfile {
     return UserProfile(
         nickname = nickname,
         email = email,

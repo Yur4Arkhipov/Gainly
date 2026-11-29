@@ -1,9 +1,9 @@
 package com.jacqulin.gainly.feature.friends.presentation.model
 
-import com.jacqulin.gainly.core.domain.model.friends.FriendData
+import com.jacqulin.gainly.core.model.Friend
 
 data class FriendsUiState(
     val searchQuery: String = "",
-    val friends: List<FriendData> = emptyList(),
+    val friends: List<Friend> = emptyList(),
     val isLoading: Boolean = false,
 )

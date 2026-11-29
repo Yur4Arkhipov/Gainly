@@ -3,8 +3,8 @@ package com.jacqulin.gainly.feature.home
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.jacqulin.gainly.core.domain.usecase.auth.ClearTokensUseCase
-import com.jacqulin.gainly.core.domain.usecase.auth.LogoutUseCase
+import com.jacqulin.gainly.core.domain.usecase.auth.api.ClearTokensUseCase
+import com.jacqulin.gainly.core.domain.usecase.auth.api.LogoutUseCase
 import com.jacqulin.gainly.core.util.Result
 import com.jacqulin.gainly.core.util.UiState
 import com.jacqulin.gainly.core.util.errors.ErrorUiMapper
