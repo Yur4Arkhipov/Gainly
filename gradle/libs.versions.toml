@@ -52,6 +52,8 @@ desugaring = "2.1.5"
 
 # Calendar
 calendar = "2.10.1"
+appcompat = "1.8.0"
+material = "1.14.0"
 
 [libraries]
 androidx-compose-foundation = { module = "androidx.compose.foundation:foundation" }
@@ -107,6 +109,8 @@ desugar-jdk-libs = { module = "com.android.tools:desugar_jdk_libs", version.ref 
 
 # Calendar
 calendar = { module = "com.kizitonwose.calendar:compose", version.ref = "calendar" }
+androidx-appcompat = { group = "androidx.appcompat", name = "appcompat", version.ref = "appcompat" }
+material = { group = "com.google.android.material", name = "material", version.ref = "material" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
