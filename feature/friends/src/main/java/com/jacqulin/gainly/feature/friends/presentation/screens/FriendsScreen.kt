@@ -94,6 +94,7 @@ fun FriendsScreen(
             showBackButton = false,
             showAddFriendsButton = true,
             searchQuery = state.searchQuery,
+            pendingUsersCount = state.pendingUsersCount,
             onSearchQueryChange = { query ->
                 onEvent(FriendsEvent.SearchQueryChanged(query))
             },
@@ -112,12 +113,6 @@ fun FriendsScreen(
                 .padding(horizontal = 10.dp)
         ) {
             when {
-//                uiState.isSearching && uiState.friends.isEmpty() -> {
-//                    CircularProgressIndicator(
-//                        modifier = Modifier.align(Alignment.Center)
-//                    )
-//                }
-
                 state.friends.isEmpty() -> {
                     Column(
                         modifier = Modifier.fillMaxSize(),
@@ -140,15 +135,6 @@ fun FriendsScreen(
                         verticalArrangement = Arrangement.spacedBy(12.dp),
                         modifier = Modifier.fillMaxSize()
                     ) {
-//                        items(uiState.friends) { friendUiItem ->
-//                            FriendRow(
-//                                name = friendUiItem.username,
-//                                isAddFriendsScreen = false,
-//                                onFriendClick = {
-//                                    viewModel.onFriendClick(friendUiItem.username, friendUiItem.username)
-//                                }
-//                            )
-//                        }
                         items(state.friends) { friend ->
                             FriendRow(
                                 name = friend.username,

@@ -37,12 +37,13 @@ fun FriendsTopBar(
     text: String,
     textStyle: TextStyle,
     searchQuery: String,
-    onSearchQueryChange: (String) -> Unit,
+    modifier: Modifier = Modifier,
+    pendingUsersCount: Int = 0,
     showBackButton: Boolean,
     showAddFriendsButton: Boolean,
+    onSearchQueryChange: (String) -> Unit,
     onAddFriendsClick: () -> Unit,
-    onBackClick: () -> Unit,
-    modifier: Modifier = Modifier
+    onBackClick: () -> Unit
 ) {
     Column(
         modifier = modifier
@@ -71,7 +72,7 @@ fun FriendsTopBar(
 
             if (showAddFriendsButton) {
                 AddFriendsButton(
-                    requestsCount = 3,
+                    requestsCount = pendingUsersCount,
                     onClick = onAddFriendsClick,
                     modifier = Modifier.align(Alignment.CenterEnd)
                 )
@@ -128,6 +129,7 @@ fun FriendsTopBarPreview() {
                 ),
                 searchQuery = "",
                 onSearchQueryChange = {},
+                pendingUsersCount = 3,
                 showBackButton = true,
                 showAddFriendsButton = true,
                 onAddFriendsClick = {},

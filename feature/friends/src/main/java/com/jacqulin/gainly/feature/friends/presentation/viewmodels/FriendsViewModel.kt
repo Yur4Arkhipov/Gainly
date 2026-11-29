@@ -3,6 +3,7 @@ package com.jacqulin.gainly.feature.friends.presentation.viewmodels
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.jacqulin.gainly.core.domain.usecase.friends.GetFriendsUseCase
+import com.jacqulin.gainly.core.domain.usecase.friends.GetPendingUsersCountUseCase
 import com.jacqulin.gainly.core.domain.usecase.friends.ObserveFriendsUseCase
 import com.jacqulin.gainly.feature.friends.presentation.model.FriendsEffect
 import com.jacqulin.gainly.feature.friends.presentation.model.FriendsEvent
@@ -29,7 +30,8 @@ import com.jacqulin.gainly.core.util.Result
 @HiltViewModel
 class FriendsViewModel @Inject constructor(
     private val observeFriendsUseCase: ObserveFriendsUseCase,
-    private val getFriendsUseCase: GetFriendsUseCase
+    private val getFriendsUseCase: GetFriendsUseCase,
+    private val getPendingUsersCountUseCase: GetPendingUsersCountUseCase
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(FriendsUiState())
@@ -39,7 +41,7 @@ class FriendsViewModel @Inject constructor(
     val effects = _effects.receiveAsFlow()
 
     init {
-//        observeFriends()
+        loadPendingUsersCount()
         loadFriends()
     }
 
@@ -80,6 +82,19 @@ class FriendsViewModel @Inject constructor(
             when (val result = getFriendsUseCase()) {
                 is Result.Success -> {
                     _uiState.update { it.copy(friends = result.data) }
+                }
+                is Result.Error -> {
+                    // Error loading friends
+                }
+            }
+        }
+    }
+
+    private fun loadPendingUsersCount() {
+        viewModelScope.launch {
+            when (val result = getPendingUsersCountUseCase()) {
+                is Result.Success -> {
+                    _uiState.update { it.copy(pendingUsersCount = result.data) }
                 }
                 is Result.Error -> {
                     // Error loading friends
