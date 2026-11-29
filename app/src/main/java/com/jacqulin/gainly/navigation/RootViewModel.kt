@@ -3,18 +3,19 @@ package com.jacqulin.gainly.navigation
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.jacqulin.gainly.core.data.auth.AuthManager
-import com.jacqulin.gainly.core.data.onboarding.OnboardingManager
+import com.jacqulin.gainly.core.datastore.OnboardingDataStore
 import com.jacqulin.gainly.core.util.auth.AuthState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
 class RootViewModel @Inject constructor(
     private val authManager: AuthManager,
-    private val onboardingManager: OnboardingManager
+    private val onboardingDataStore: OnboardingDataStore
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow<RootUiState>(RootUiState.Loading)
@@ -26,14 +27,14 @@ class RootViewModel @Inject constructor(
 
     fun markOnboardingComplete() {
         viewModelScope.launch {
-            onboardingManager.setOnboardingShown()
+            onboardingDataStore.setOnboardingShown()
             observeState()
         }
     }
 
     private fun observeState() {
         viewModelScope.launch {
-            val onboardingShown = onboardingManager.isOnboardingShown()
+            val onboardingShown = onboardingDataStore.onboardingShown.first()
             if (!onboardingShown) {
                 _uiState.value = RootUiState.Onboarding
             } else {
