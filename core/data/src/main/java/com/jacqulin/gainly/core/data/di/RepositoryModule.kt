@@ -2,8 +2,6 @@ package com.jacqulin.gainly.core.data.di
 
 import android.content.Context
 import androidx.credentials.CredentialManager
-import com.jacqulin.gainly.core.data.local.dao.FriendDao
-import com.jacqulin.gainly.core.data.local.dao.WorkoutDao
 import com.jacqulin.gainly.core.data.repository.api.AuthRepository
 import com.jacqulin.gainly.core.data.repository.api.AvatarRepository
 import com.jacqulin.gainly.core.data.repository.api.FriendsRepository
@@ -14,6 +12,8 @@ import com.jacqulin.gainly.core.data.repository.impl.AvatarRepositoryImpl
 import com.jacqulin.gainly.core.data.repository.impl.FriendsRepositoryImpl
 import com.jacqulin.gainly.core.data.repository.impl.UserProfileRepositoryImpl
 import com.jacqulin.gainly.core.data.repository.impl.WorkoutRepositoryImpl
+import com.jacqulin.gainly.core.database.dao.FriendDao
+import com.jacqulin.gainly.core.database.dao.WorkoutDao
 import com.jacqulin.gainly.core.network.source.api.AuthNetworkDataSource
 import com.jacqulin.gainly.core.network.source.api.AvatarNetworkDataSource
 import com.jacqulin.gainly.core.network.source.api.FriendsNetworkDataSource
