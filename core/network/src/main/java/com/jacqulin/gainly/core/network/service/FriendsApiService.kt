@@ -1,8 +1,8 @@
-package com.jacqulin.gainly.core.data.remote.service
+package com.jacqulin.gainly.core.network.service
 
-import com.jacqulin.gainly.core.data.remote.dto.friends.FriendsResponseDto
-import com.jacqulin.gainly.core.data.remote.dto.friends.PendingUsersResponseDto
-import com.jacqulin.gainly.core.data.remote.dto.friends.UsersResponseDto
+import com.jacqulin.gainly.core.network.dto.friends.FriendsResponseDto
+import com.jacqulin.gainly.core.network.dto.friends.PendingUsersResponseDto
+import com.jacqulin.gainly.core.network.dto.friends.UsersResponseDto
 import retrofit2.http.GET
 import retrofit2.http.Header
 import retrofit2.http.POST

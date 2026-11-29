@@ -1,4 +1,4 @@
-package com.jacqulin.gainly.core.data.remote.service
+package com.jacqulin.gainly.core.network.service
 
 import retrofit2.http.GET
 

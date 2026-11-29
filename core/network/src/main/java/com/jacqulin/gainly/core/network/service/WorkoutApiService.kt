@@ -1,9 +1,9 @@
-package com.jacqulin.gainly.core.data.remote.service
+package com.jacqulin.gainly.core.network.service
 
-import com.jacqulin.gainly.core.data.remote.dto.workout.CreateWorkoutRequestDto
-import com.jacqulin.gainly.core.data.remote.dto.workout.WorkoutIdDto
-import com.jacqulin.gainly.core.data.remote.dto.workout.WorkoutListItemDto
-import com.jacqulin.gainly.core.data.remote.dto.workout.WorkoutByIdDto
+import com.jacqulin.gainly.core.network.dto.workout.CreateWorkoutRequestDto
+import com.jacqulin.gainly.core.network.dto.workout.WorkoutByIdDto
+import com.jacqulin.gainly.core.network.dto.workout.WorkoutIdDto
+import com.jacqulin.gainly.core.network.dto.workout.WorkoutListItemDto
 import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.DELETE

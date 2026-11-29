@@ -1,7 +1,7 @@
-package com.jacqulin.gainly.core.data.remote.service
+package com.jacqulin.gainly.core.network.service
 
-import com.jacqulin.gainly.core.data.remote.dto.avatar.AvatarResponseDto
-import com.jacqulin.gainly.core.data.remote.dto.avatar.AvatarsRequestDto
+import com.jacqulin.gainly.core.network.dto.avatar.AvatarResponseDto
+import com.jacqulin.gainly.core.network.dto.avatar.AvatarsRequestDto
 import retrofit2.http.Body
 import retrofit2.http.GET
 import retrofit2.http.Header
@@ -21,4 +21,3 @@ interface AvatarApiService {
         @Body request: AvatarsRequestDto
     ): Map<String, String>
 }
-

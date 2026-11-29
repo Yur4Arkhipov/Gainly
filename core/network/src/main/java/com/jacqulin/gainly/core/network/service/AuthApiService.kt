@@ -1,12 +1,12 @@
-package com.jacqulin.gainly.core.data.remote.service
+package com.jacqulin.gainly.core.network.service
 
-import com.jacqulin.gainly.core.data.remote.dto.auth.AuthRequestDto
-import com.jacqulin.gainly.core.data.remote.dto.auth.GoogleSignInRequestDto
-import com.jacqulin.gainly.core.data.remote.dto.auth.LogoutRequestDto
-import com.jacqulin.gainly.core.data.remote.dto.auth.OtpRequestDto
-import com.jacqulin.gainly.core.data.remote.dto.auth.RefreshTokenDto
-import com.jacqulin.gainly.core.data.remote.dto.auth.TelegramAuthRequestDto
 import com.jacqulin.gainly.core.domain.model.AuthData
+import com.jacqulin.gainly.core.network.dto.auth.AuthRequestDto
+import com.jacqulin.gainly.core.network.dto.auth.GoogleSignInRequestDto
+import com.jacqulin.gainly.core.network.dto.auth.LogoutRequestDto
+import com.jacqulin.gainly.core.network.dto.auth.OtpRequestDto
+import com.jacqulin.gainly.core.network.dto.auth.RefreshTokenDto
+import com.jacqulin.gainly.core.network.dto.auth.TelegramAuthRequestDto
 import retrofit2.http.Body
 import retrofit2.http.HTTP
 import retrofit2.http.POST
