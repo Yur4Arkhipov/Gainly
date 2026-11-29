@@ -1,9 +1,9 @@
-package com.jacqulin.gainly.core.domain.model.workout
+package com.jacqulin.gainly.core.model
 
 /**
  * Domain-модель повторения
  *
- * Связанные модели: [WorkoutById] -> [Exercise] -> [Set]
+ * Связанные модели: [com.jacqulin.gainly.core.domain.model.workout.WorkoutById] -> [Exercise] -> [Set]
  *
  * @param reps количество повторений
  * @param weight вес

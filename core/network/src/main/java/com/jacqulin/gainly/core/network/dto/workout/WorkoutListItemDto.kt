@@ -1,5 +1,6 @@
 package com.jacqulin.gainly.core.network.dto.workout
 import com.google.gson.annotations.SerializedName
+import com.jacqulin.gainly.core.model.WorkoutListItem
 import kotlinx.serialization.Serializable
 
 /**
@@ -24,4 +25,12 @@ internal data class WorkoutListItemDto(
     @SerializedName("title") val title: String,
     @SerializedName("date") val date: String,
     @SerializedName("exercises") val exercises: List<ExerciseListItemDto>
+)
+
+internal fun WorkoutListItemDto.toDomain(): WorkoutListItem = WorkoutListItem(
+    workoutId = this.workoutId,
+    userId = this.userId,
+    title = this.title,
+    date = this.date,
+    exercises = emptyList()
 )

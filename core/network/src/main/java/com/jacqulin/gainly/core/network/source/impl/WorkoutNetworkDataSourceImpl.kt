@@ -1,14 +1,13 @@
-package com.jacqulin.gainly.core.data.repository
+package com.jacqulin.gainly.core.network.source.impl
 
 import android.util.Log
-import com.jacqulin.gainly.core.data.local.dao.WorkoutDao
-import com.jacqulin.gainly.core.data.mappers.toCreateRequestDto
-import com.jacqulin.gainly.core.data.mappers.toDomain
-import com.jacqulin.gainly.core.data.remote.service.WorkoutApiService
-import com.jacqulin.gainly.core.domain.model.workout.Workout
-import com.jacqulin.gainly.core.domain.model.workout.WorkoutById
-import com.jacqulin.gainly.core.domain.model.workout.WorkoutId
-import com.jacqulin.gainly.core.domain.repository.WorkoutRepository
+import com.jacqulin.gainly.core.model.Workout
+import com.jacqulin.gainly.core.model.WorkoutById
+import com.jacqulin.gainly.core.model.WorkoutId
+import com.jacqulin.gainly.core.network.dto.workout.toCreateRequestDto
+import com.jacqulin.gainly.core.network.dto.workout.toDomain
+import com.jacqulin.gainly.core.network.service.WorkoutApiService
+import com.jacqulin.gainly.core.network.source.api.WorkoutNetworkDataSource
 import com.jacqulin.gainly.core.util.Result
 import com.jacqulin.gainly.core.util.errors.AppError
 import com.jacqulin.gainly.core.util.errors.ErrorHandler
@@ -20,10 +19,10 @@ import retrofit2.HttpException
 import javax.inject.Inject
 import kotlin.coroutines.cancellation.CancellationException
 
-class WorkoutRepositoryImpl @Inject constructor(
-    private val workoutApiService: WorkoutApiService,
-    private val workoutDao: WorkoutDao
-) : WorkoutRepository {
+internal class WorkoutNetworkDataSourceImpl @Inject constructor(
+    private val workoutApiService: WorkoutApiService
+): WorkoutNetworkDataSource {
+
     override suspend fun createWorkout(
         accessToken: String,
         workout: Workout
@@ -172,48 +171,4 @@ class WorkoutRepositoryImpl @Inject constructor(
             Result.Error(ErrorHandler.mapAppError(e))
         }
     }
-//
-//    private suspend fun syncWorkoutsToDatabase(workouts: List<com.jacqulin.gainly.core.data.remote.dto.workout.WorkoutItemDto>) {
-//        workouts.forEach { dto ->
-//            val workoutEntity = com.jacqulin.gainly.core.data.local.entity.WorkoutEntity(
-//                id = dto.id,
-//                date = dto.date
-//            )
-//            workoutDao.insertWorkout(workoutEntity)
-//
-//            // Сохраняем упражнения если они есть
-//            dto.exercises?.let { exercises ->
-//                val exerciseDtos = exercises.filterIsInstance<ExerciseDto>()
-//                val exerciseEntities = exerciseDtos.mapIndexed { index, exercise ->
-//                    exercise.toEntity(dto.id, index)
-//                }
-//                workoutDao.insertExercises(exerciseEntities)
-//
-//                // Сохраняем подходы
-//                exerciseEntities.forEachIndexed { index, exerciseEntity ->
-//                    val setEntities = exerciseDtos.getOrNull(index)?.sets?.map {
-//                        it.toEntity(exerciseEntity.id)
-//                    } ?: emptyList()
-//                    workoutDao.insertSets(setEntities)
-//                }
-//            }
-//        }
-//    }
-
-//    private suspend fun syncSingleWorkoutToDatabase(response: com.jacqulin.gainly.core.data.remote.dto.workout.WorkoutResponseDto) {
-//        val workoutEntity = response.toEntity()
-//        workoutDao.insertWorkout(workoutEntity)
-//
-//        val exerciseEntities = response.exercises.mapIndexed { index, exercise ->
-//            exercise.toEntity(response.id, index)
-//        }
-//        workoutDao.insertExercises(exerciseEntities)
-//
-//        exerciseEntities.forEachIndexed { index, exerciseEntity ->
-//            val setEntities = response.exercises.getOrNull(index)?.sets?.map {
-//                it.toEntity(exerciseEntity.id)
-//            } ?: emptyList()
-//            workoutDao.insertSets(setEntities)
-//        }
-//    }
 }

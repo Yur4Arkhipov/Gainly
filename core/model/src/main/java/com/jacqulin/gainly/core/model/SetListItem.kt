@@ -1,4 +1,4 @@
-package com.jacqulin.gainly.core.domain.model.workout
+package com.jacqulin.gainly.core.model
 
 /**
  * Domain-модель для получения информации о подходах в контексте списка

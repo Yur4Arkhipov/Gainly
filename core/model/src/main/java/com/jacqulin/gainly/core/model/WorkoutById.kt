@@ -1,9 +1,9 @@
-package com.jacqulin.gainly.core.domain.model.workout
+package com.jacqulin.gainly.core.model
 
 /**
  * Domain-модель тренировке по id тренировки.
  *
- * Связанные модели: [WorkoutById] -> [Exercise] -> [Set]
+ * Связанные модели: [WorkoutById] -> [Exercise] -> [kotlin.collections.Set]
  *
  * @param workoutId id тренировки
  * @param date дата тренировки

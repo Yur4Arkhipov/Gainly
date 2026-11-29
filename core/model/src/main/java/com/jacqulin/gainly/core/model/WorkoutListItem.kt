@@ -1,9 +1,9 @@
-package com.jacqulin.gainly.core.domain.model.workout
+package com.jacqulin.gainly.core.model
 
 /**
  * Domain-модель для получения информации о тренировках в контексте списка
  *
- * Связанные модели: [WorkoutListItem] -> [ExerciseListItem] -> [SetListItem]
+ * Связанные модели: [WorkoutListItem] -> [com.jacqulin.gainly.core.domain.model.workout.ExerciseListItem] -> [com.jacqulin.gainly.core.domain.model.workout.SetListItem]
  *
  * @param workoutId id тренировки
  * @param userId id пользователя

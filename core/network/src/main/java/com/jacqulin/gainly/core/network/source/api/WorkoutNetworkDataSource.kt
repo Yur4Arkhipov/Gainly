@@ -1,13 +1,14 @@
-package com.jacqulin.gainly.core.domain.repository
+package com.jacqulin.gainly.core.network.source.api
 
-import com.jacqulin.gainly.core.domain.model.workout.Workout
-import com.jacqulin.gainly.core.domain.model.workout.WorkoutById
-import com.jacqulin.gainly.core.domain.model.workout.WorkoutId
+import com.jacqulin.gainly.core.model.Workout
+import com.jacqulin.gainly.core.model.WorkoutById
+import com.jacqulin.gainly.core.model.WorkoutId
 import com.jacqulin.gainly.core.util.Result
 import com.jacqulin.gainly.core.util.errors.AppError
 import com.jacqulin.gainly.core.util.errors.WorkoutError
 
-interface WorkoutRepository {
+interface WorkoutNetworkDataSource {
+
     suspend fun createWorkout(
         accessToken: String,
         workout: Workout
