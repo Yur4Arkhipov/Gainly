@@ -4,17 +4,17 @@ import android.content.Context
 import androidx.credentials.CredentialManager
 import com.jacqulin.gainly.core.data.local.dao.FriendDao
 import com.jacqulin.gainly.core.data.local.dao.WorkoutDao
-import com.jacqulin.gainly.core.data.remote.service.AuthApiService
-import com.jacqulin.gainly.core.data.repository.AuthRepositoryImpl
+import com.jacqulin.gainly.core.data.repository.api.AuthRepository
 import com.jacqulin.gainly.core.data.repository.api.AvatarRepository
 import com.jacqulin.gainly.core.data.repository.api.FriendsRepository
 import com.jacqulin.gainly.core.data.repository.api.UserProfileRepository
 import com.jacqulin.gainly.core.data.repository.api.WorkoutRepository
+import com.jacqulin.gainly.core.data.repository.impl.AuthRepositoryImpl
 import com.jacqulin.gainly.core.data.repository.impl.AvatarRepositoryImpl
 import com.jacqulin.gainly.core.data.repository.impl.FriendsRepositoryImpl
 import com.jacqulin.gainly.core.data.repository.impl.UserProfileRepositoryImpl
 import com.jacqulin.gainly.core.data.repository.impl.WorkoutRepositoryImpl
-import com.jacqulin.gainly.core.domain.repository.AuthRepository
+import com.jacqulin.gainly.core.network.source.api.AuthNetworkDataSource
 import com.jacqulin.gainly.core.network.source.api.AvatarNetworkDataSource
 import com.jacqulin.gainly.core.network.source.api.FriendsNetworkDataSource
 import com.jacqulin.gainly.core.network.source.api.ProfileNetworkDataSource
@@ -39,10 +39,10 @@ object RepositoryModule {
     @Provides
     @Singleton
     fun provideAuthRepository(
-        api: AuthApiService,
+        networkDataSource: AuthNetworkDataSource,
         credentialManager: CredentialManager,
     ): AuthRepository {
-        return AuthRepositoryImpl(api, credentialManager)
+        return AuthRepositoryImpl(networkDataSource, credentialManager)
     }
 
     @Provides
