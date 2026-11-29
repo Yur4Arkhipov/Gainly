@@ -1,8 +1,8 @@
 package com.jacqulin.gainly.core.data.usecase.auth
 
-import com.jacqulin.gainly.core.domain.auth.TokenStorage
-import com.jacqulin.gainly.core.domain.model.AuthData
+import com.jacqulin.gainly.core.data.auth.TokenStorage
 import com.jacqulin.gainly.core.domain.usecase.auth.SaveTokensUseCase
+import com.jacqulin.gainly.core.model.AuthData
 import jakarta.inject.Inject
 
 class SaveTokensUseCaseImpl @Inject constructor(
