@@ -10,7 +10,7 @@ import com.jacqulin.gainly.core.util.errors.WorkoutError
 import kotlinx.coroutines.flow.firstOrNull
 import javax.inject.Inject
 
-class CreateWorkoutUseCaseImpl @Inject constructor(
+internal class CreateWorkoutUseCaseImpl @Inject constructor(
     private val workoutRepository: WorkoutRepository,
     private val tokenStorage: TokenStorage,
 ) : CreateWorkoutUseCase {

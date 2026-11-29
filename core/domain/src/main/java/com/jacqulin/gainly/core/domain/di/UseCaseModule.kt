@@ -105,7 +105,7 @@ object UseCaseModule {
 
     // Workout Use Cases
     @Provides
-    fun provideCreateWorkoutUseCase(
+    internal fun provideCreateWorkoutUseCase(
         repository: WorkoutRepository,
         tokenStorage: TokenStorage,
     ): CreateWorkoutUseCase {
@@ -116,7 +116,7 @@ object UseCaseModule {
     }
 
     @Provides
-    fun provideGetWorkoutByIdUseCase(
+    internal fun provideGetWorkoutByIdUseCase(
         repository: WorkoutRepository,
         tokenStorage: TokenStorage
     ): GetWorkoutByIdUseCase {
