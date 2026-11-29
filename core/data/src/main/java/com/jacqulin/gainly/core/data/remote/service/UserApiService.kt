@@ -1,8 +1,11 @@
 package com.jacqulin.gainly.core.data.remote.service
 
 import com.jacqulin.gainly.core.data.remote.dto.user.UserProfileDto
+import com.jacqulin.gainly.core.network.dto.profile.ChangeUserNameRequestDto
+import retrofit2.http.Body
 import retrofit2.http.GET
 import retrofit2.http.Header
+import retrofit2.http.PATCH
 
 interface UserApiService {
 
@@ -13,4 +16,10 @@ interface UserApiService {
     suspend fun getAboutUserInfo(
         @Header("Authorization") accessToken: String,
     ): UserProfileDto
+
+    @PATCH("auth/api/user/change-username")
+    suspend fun changeUsername(
+        @Header("Authorization") accessToken: String,
+        @Body request: ChangeUserNameRequestDto
+    )
 }

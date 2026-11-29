@@ -8,4 +8,9 @@ interface UserProfileRepository {
     suspend fun getUserInfo(
         accessToken: String,
     ): Result<UserProfile, AppError>
+
+    suspend fun changeUsername(
+        accessToken: String,
+        newUsername: String,
+    ): Result<Unit, AppError>
 }
