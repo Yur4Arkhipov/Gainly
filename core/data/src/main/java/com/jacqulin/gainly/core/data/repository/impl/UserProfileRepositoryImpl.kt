@@ -6,7 +6,7 @@ import com.jacqulin.gainly.core.network.source.api.ProfileNetworkDataSource
 import com.jacqulin.gainly.core.util.Result
 import com.jacqulin.gainly.core.util.errors.AppError
 
-class UserProfileRepositoryImpl(
+internal class UserProfileRepositoryImpl(
     private val network: ProfileNetworkDataSource,
 ): UserProfileRepository {
 

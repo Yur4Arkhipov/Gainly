@@ -36,8 +36,6 @@ android {
 }
 
 dependencies {
-
-    implementation(project(":core:domain"))
     implementation(project(":core:util"))
     implementation(project(":core:model"))
     implementation(project(":core:network"))

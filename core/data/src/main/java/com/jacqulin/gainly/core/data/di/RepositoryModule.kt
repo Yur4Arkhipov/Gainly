@@ -38,7 +38,7 @@ object RepositoryModule {
 
     @Provides
     @Singleton
-    fun provideAuthRepository(
+    internal fun provideAuthRepository(
         networkDataSource: AuthNetworkDataSource,
         credentialManager: CredentialManager,
     ): AuthRepository {
@@ -47,7 +47,7 @@ object RepositoryModule {
 
     @Provides
     @Singleton
-    fun provideFriendsRepository(
+    internal fun provideFriendsRepository(
         networkDataSource: FriendsNetworkDataSource,
         friendDao: FriendDao,
     ): FriendsRepository {
@@ -56,7 +56,7 @@ object RepositoryModule {
 
     @Provides
     @Singleton
-    fun provideWorkoutRepository(
+    internal fun provideWorkoutRepository(
         networkDataSource: WorkoutNetworkDataSource,
         workoutDao: WorkoutDao,
     ): WorkoutRepository {
@@ -65,7 +65,7 @@ object RepositoryModule {
 
     @Provides
     @Singleton
-    fun provideAvatarRepository(
+    internal fun provideAvatarRepository(
         networkDataSource: AvatarNetworkDataSource
     ): AvatarRepository {
         return AvatarRepositoryImpl(networkDataSource)
@@ -73,7 +73,7 @@ object RepositoryModule {
 
     @Provides
     @Singleton
-    fun provideUserProfileRepository(
+    internal fun provideUserProfileRepository(
         networkDataSource: ProfileNetworkDataSource
     ): UserProfileRepository {
         return UserProfileRepositoryImpl(networkDataSource)

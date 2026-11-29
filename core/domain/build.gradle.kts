@@ -34,6 +34,7 @@ android {
 dependencies {
     implementation(project(":core:model"))
     implementation(project(":core:util")) // TODO: for Response in the future
+    implementation(project(":core:data"))
 
     // Desugar
     coreLibraryDesugaring(libs.desugar.jdk.libs)
