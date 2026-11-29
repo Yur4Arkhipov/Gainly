@@ -1,4 +1,4 @@
-package com.jacqulin.gainly.core.domain.repository
+package com.jacqulin.gainly.core.data.repository.api
 
 import com.jacqulin.gainly.core.model.UserProfile
 import com.jacqulin.gainly.core.util.Result

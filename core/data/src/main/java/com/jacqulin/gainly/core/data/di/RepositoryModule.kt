@@ -7,7 +7,6 @@ import com.jacqulin.gainly.core.data.remote.service.FriendsApiService
 import com.jacqulin.gainly.core.data.local.dao.FriendDao
 import com.jacqulin.gainly.core.data.local.dao.WorkoutDao
 import com.jacqulin.gainly.core.data.remote.service.AvatarApiService
-import com.jacqulin.gainly.core.data.remote.service.UserApiService
 import com.jacqulin.gainly.core.data.remote.service.WorkoutApiService
 import com.jacqulin.gainly.core.data.repository.AuthRepositoryImpl
 import com.jacqulin.gainly.core.data.repository.AvatarRepositoryImpl
@@ -15,13 +14,15 @@ import com.jacqulin.gainly.core.data.repository.FriendsRepositoryImpl
 import com.jacqulin.gainly.core.data.repository.TimeProviderImpl
 import com.jacqulin.gainly.core.data.repository.UserProfileRepositoryImpl
 import com.jacqulin.gainly.core.data.repository.WorkoutRepositoryImpl
+import com.jacqulin.gainly.core.data.repository.api.UserProfileRepository
+import com.jacqulin.gainly.core.data.repository.impl.UserProfileRepositoryImpl
 import com.jacqulin.gainly.core.domain.repository.AuthRepository
 import com.jacqulin.gainly.core.domain.repository.AvatarRepository
 import com.jacqulin.gainly.core.domain.repository.FriendsRepository
 import com.jacqulin.gainly.core.domain.repository.TimeProvider
 import com.jacqulin.gainly.core.domain.repository.UserProfileRepository
 import com.jacqulin.gainly.core.domain.repository.WorkoutRepository
-import com.jacqulin.gainly.core.network.NetworkDataSource
+import com.jacqulin.gainly.core.network.ProfileNetworkDataSource
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -83,9 +84,8 @@ object RepositoryModule {
     @Provides
     @Singleton
     fun provideUserProfileRepository(
-        api: UserApiService,
-        networkDataSource: NetworkDataSource
+        networkDataSource: ProfileNetworkDataSource
     ): UserProfileRepository {
-        return UserProfileRepositoryImpl(networkDataSource, api)
+        return UserProfileRepositoryImpl(networkDataSource)
     }
 }
