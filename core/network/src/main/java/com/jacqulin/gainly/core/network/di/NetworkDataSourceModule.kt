@@ -1,7 +1,9 @@
 package com.jacqulin.gainly.core.network.di
 
-import com.jacqulin.gainly.core.network.ProfileNetworkDataSource
-import com.jacqulin.gainly.core.network.ProfileNetworkDataSourceImpl
+import com.jacqulin.gainly.core.network.source.api.AvatarNetworkDataSource
+import com.jacqulin.gainly.core.network.source.api.ProfileNetworkDataSource
+import com.jacqulin.gainly.core.network.source.impl.AvatarNetworkDataSourceImpl
+import com.jacqulin.gainly.core.network.source.impl.ProfileNetworkDataSourceImpl
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
@@ -14,7 +16,13 @@ abstract class NetworkDataSourceModule {
 
     @Binds
     @Singleton
-    internal abstract fun bindsNetworkDataSource(
+    internal abstract fun bindsProfileNetworkDataSource(
         impl: ProfileNetworkDataSourceImpl,
     ): ProfileNetworkDataSource
+
+    @Binds
+    @Singleton
+    internal abstract fun bindsAvatarNetworkDataSource(
+        impl: AvatarNetworkDataSourceImpl
+    ): AvatarNetworkDataSource
 }

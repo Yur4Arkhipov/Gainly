@@ -1,9 +1,10 @@
-package com.jacqulin.gainly.core.network
+package com.jacqulin.gainly.core.network.source.impl
 
 import com.jacqulin.gainly.core.model.UserProfile
 import com.jacqulin.gainly.core.network.dto.profile.ChangeUserNameRequestDto
 import com.jacqulin.gainly.core.network.dto.profile.toDomain
 import com.jacqulin.gainly.core.network.service.UserApiService
+import com.jacqulin.gainly.core.network.source.api.ProfileNetworkDataSource
 import com.jacqulin.gainly.core.util.Result
 import com.jacqulin.gainly.core.util.errors.AppError
 import com.jacqulin.gainly.core.util.errors.ErrorHandler

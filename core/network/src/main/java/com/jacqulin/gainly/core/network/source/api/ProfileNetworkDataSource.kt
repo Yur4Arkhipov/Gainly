@@ -1,4 +1,4 @@
-package com.jacqulin.gainly.core.network
+package com.jacqulin.gainly.core.network.source.api
 
 import com.jacqulin.gainly.core.model.UserProfile
 import com.jacqulin.gainly.core.util.Result

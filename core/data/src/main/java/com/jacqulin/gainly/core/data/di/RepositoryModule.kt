@@ -2,27 +2,26 @@ package com.jacqulin.gainly.core.data.di
 
 import android.content.Context
 import androidx.credentials.CredentialManager
-import com.jacqulin.gainly.core.data.remote.service.AuthApiService
-import com.jacqulin.gainly.core.data.remote.service.FriendsApiService
 import com.jacqulin.gainly.core.data.local.dao.FriendDao
 import com.jacqulin.gainly.core.data.local.dao.WorkoutDao
+import com.jacqulin.gainly.core.data.remote.service.AuthApiService
 import com.jacqulin.gainly.core.data.remote.service.AvatarApiService
+import com.jacqulin.gainly.core.data.remote.service.FriendsApiService
 import com.jacqulin.gainly.core.data.remote.service.WorkoutApiService
 import com.jacqulin.gainly.core.data.repository.AuthRepositoryImpl
-import com.jacqulin.gainly.core.data.repository.AvatarRepositoryImpl
 import com.jacqulin.gainly.core.data.repository.FriendsRepositoryImpl
 import com.jacqulin.gainly.core.data.repository.TimeProviderImpl
-import com.jacqulin.gainly.core.data.repository.UserProfileRepositoryImpl
 import com.jacqulin.gainly.core.data.repository.WorkoutRepositoryImpl
+import com.jacqulin.gainly.core.data.repository.api.AvatarRepository
 import com.jacqulin.gainly.core.data.repository.api.UserProfileRepository
+import com.jacqulin.gainly.core.data.repository.impl.AvatarRepositoryImpl
 import com.jacqulin.gainly.core.data.repository.impl.UserProfileRepositoryImpl
 import com.jacqulin.gainly.core.domain.repository.AuthRepository
-import com.jacqulin.gainly.core.domain.repository.AvatarRepository
 import com.jacqulin.gainly.core.domain.repository.FriendsRepository
 import com.jacqulin.gainly.core.domain.repository.TimeProvider
-import com.jacqulin.gainly.core.domain.repository.UserProfileRepository
 import com.jacqulin.gainly.core.domain.repository.WorkoutRepository
-import com.jacqulin.gainly.core.network.ProfileNetworkDataSource
+import com.jacqulin.gainly.core.network.source.api.AvatarNetworkDataSource
+import com.jacqulin.gainly.core.network.source.api.ProfileNetworkDataSource
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -70,9 +69,9 @@ object RepositoryModule {
     @Provides
     @Singleton
     fun provideAvatarRepository(
-        api: AvatarApiService
+        networkDataSource: AvatarNetworkDataSource
     ): AvatarRepository {
-        return AvatarRepositoryImpl(api)
+        return AvatarRepositoryImpl(networkDataSource)
     }
 
     @Provides

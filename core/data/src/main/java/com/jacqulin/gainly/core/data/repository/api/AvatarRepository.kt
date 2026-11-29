@@ -1,4 +1,4 @@
-package com.jacqulin.gainly.core.domain.repository
+package com.jacqulin.gainly.core.data.repository.api
 
 interface AvatarRepository {
     suspend fun getAvatar(accessToken: String, username: String): String
