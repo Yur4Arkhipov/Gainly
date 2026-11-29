@@ -6,7 +6,6 @@ import com.jacqulin.gainly.core.data.local.dao.FriendDao
 import com.jacqulin.gainly.core.data.local.dao.WorkoutDao
 import com.jacqulin.gainly.core.data.remote.service.AuthApiService
 import com.jacqulin.gainly.core.data.repository.AuthRepositoryImpl
-import com.jacqulin.gainly.core.data.repository.TimeProviderImpl
 import com.jacqulin.gainly.core.data.repository.api.AvatarRepository
 import com.jacqulin.gainly.core.data.repository.api.FriendsRepository
 import com.jacqulin.gainly.core.data.repository.api.UserProfileRepository
@@ -16,7 +15,6 @@ import com.jacqulin.gainly.core.data.repository.impl.FriendsRepositoryImpl
 import com.jacqulin.gainly.core.data.repository.impl.UserProfileRepositoryImpl
 import com.jacqulin.gainly.core.data.repository.impl.WorkoutRepositoryImpl
 import com.jacqulin.gainly.core.domain.repository.AuthRepository
-import com.jacqulin.gainly.core.domain.repository.TimeProvider
 import com.jacqulin.gainly.core.network.source.api.AvatarNetworkDataSource
 import com.jacqulin.gainly.core.network.source.api.FriendsNetworkDataSource
 import com.jacqulin.gainly.core.network.source.api.ProfileNetworkDataSource
@@ -71,12 +69,6 @@ object RepositoryModule {
         networkDataSource: AvatarNetworkDataSource
     ): AvatarRepository {
         return AvatarRepositoryImpl(networkDataSource)
-    }
-
-    @Provides
-    @Singleton
-    fun provideTimeProvider(): TimeProvider {
-        return TimeProviderImpl()
     }
 
     @Provides

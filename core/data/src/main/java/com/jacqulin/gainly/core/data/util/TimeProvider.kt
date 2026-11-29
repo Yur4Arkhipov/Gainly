@@ -1,4 +1,4 @@
-package com.jacqulin.gainly.core.domain.repository
+package com.jacqulin.gainly.core.data.util
 
 import java.time.LocalDate
 
