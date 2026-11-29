@@ -11,7 +11,7 @@ import com.jacqulin.gainly.core.data.repository.api.AuthRepository
 import com.jacqulin.gainly.core.model.AuthData
 import com.jacqulin.gainly.core.network.source.api.AuthNetworkDataSource
 import com.jacqulin.gainly.core.util.Result
-import com.jacqulin.gainly.core.util.errors.AuthError
+import com.jacqulin.gainly.core.util.errors.AppError
 import com.jacqulin.gainly.core.util.errors.ErrorHandler
 import jakarta.inject.Inject
 
@@ -23,39 +23,33 @@ class AuthRepositoryImpl @Inject constructor(
     override suspend fun signIn(
         email: String,
         password: String
-    ): Result<AuthData, AuthError> {
+    ): Result<AuthData, AppError> {
         return network.signIn(email, password)
     }
 
     override suspend fun signUp(
         email: String,
         password: String
-    ): Result<AuthData, AuthError> {
+    ): Result<AuthData, AppError> {
         return network.signUp(email, password)
     }
 
-    override suspend fun sendCodeToEmail(
-        email: String
-    ): Result<Unit, AuthError> {
+    override suspend fun sendCodeToEmail(email: String): Result<Unit, AppError> {
         return network.sendCodeToEmail(email)
     }
 
     override suspend fun verifyCode(
         email: String,
         code: Int
-    ): Result<Unit, AuthError> {
+    ): Result<Unit, AppError> {
         return network.verifyCode(email, code)
     }
 
-    override suspend fun signInGoogle(
-        googleIdToken: String
-    ): Result<AuthData, AuthError> {
+    override suspend fun signInGoogle(googleIdToken: String): Result<AuthData, AppError> {
         return network.signInGoogle(googleIdToken)
     }
 
-    override suspend fun getGoogleIdToken(
-        activity: Activity
-    ): Result<String, AuthError> {
+    override suspend fun getGoogleIdToken(activity: Activity): Result<String, AppError> {
         val googleIdOption = GetGoogleIdOption.Builder()
             .setServerClientId("633406420004-df1mg5vj1nt590r3mf2ha13go3u1937b.apps.googleusercontent.com")
             .setFilterByAuthorizedAccounts(false)
@@ -76,19 +70,21 @@ class AuthRepositoryImpl @Inject constructor(
                 GoogleIdTokenCredential.createFrom(credential.data).idToken
             } else null
             googleIdToken?.let { Result.Success(it) }
-                ?: Result.Error(AuthError.GoogleError(AuthError.Google.NO_TOKEN))
+                ?: Result.Error(AppError.GoogleError(AppError.Google.NO_TOKEN))
         } catch (e: Throwable) {
-            Result.Error(ErrorHandler.mapAuthError(e))
+            Result.Error(ErrorHandler.mapAppError(e))
         }
     }
 
-    override suspend fun logout(
-        refreshToken: String
-    ): Result<Unit, AuthError> {
+    override suspend fun logout(refreshToken: String): Result<Unit, AppError> {
         return network.logout(refreshToken)
     }
 
-    override suspend fun signInTelegram(json: String): Result<AuthData, AuthError> {
+    override suspend fun signInTelegram(json: String): Result<AuthData, AppError> {
         return network.signInTelegram(json)
+    }
+
+    override suspend fun refreshToken(refreshToken: String): Result<AuthData, AppError> {
+        return network.refreshToken(refreshToken)
     }
 }

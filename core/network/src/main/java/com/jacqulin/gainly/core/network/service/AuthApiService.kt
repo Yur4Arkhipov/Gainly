@@ -1,6 +1,6 @@
 package com.jacqulin.gainly.core.network.service
 
-import com.jacqulin.gainly.core.domain.model.AuthData
+import com.jacqulin.gainly.core.network.dto.auth.AuthDataDto
 import com.jacqulin.gainly.core.network.dto.auth.AuthRequestDto
 import com.jacqulin.gainly.core.network.dto.auth.GoogleSignInRequestDto
 import com.jacqulin.gainly.core.network.dto.auth.LogoutRequestDto
@@ -17,17 +17,17 @@ internal interface AuthApiService {
     @POST("auth/api/auth/login")
     suspend fun login(
         @Body request: AuthRequestDto
-    ): AuthData
+    ): AuthDataDto
 
     @POST("auth/api/auth/register")
     suspend fun register(
         @Body request: AuthRequestDto
-    ): AuthData
+    ): AuthDataDto
 
     @POST("auth/api/auth/refresh")
     suspend fun refresh(
         @Body request: RefreshTokenDto
-    ): AuthData
+    ): AuthDataDto
 
     @POST("auth/api/auth/email_code/{email}")
     suspend fun sendCodeToEmail(
@@ -42,7 +42,7 @@ internal interface AuthApiService {
     @POST("auth/api/auth/google")
     suspend fun loginGoogle(
         @Body request: GoogleSignInRequestDto
-    ): AuthData
+    ): AuthDataDto
 
     @HTTP(method = "DELETE", path = "auth/api/auth/logout", hasBody = true)
     suspend fun logout(
@@ -52,5 +52,5 @@ internal interface AuthApiService {
     @POST("auth/api/auth/tgloginByWidget")
     suspend fun loginTelegram(
         @Body request: TelegramAuthRequestDto
-    ): AuthData
+    ): AuthDataDto
 }

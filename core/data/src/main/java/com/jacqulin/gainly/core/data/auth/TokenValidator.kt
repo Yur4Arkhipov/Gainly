@@ -1,4 +1,4 @@
-package com.jacqulin.gainly.core.domain.auth
+package com.jacqulin.gainly.core.data.auth
 
 /**
  * Interface for validate jwt access token
@@ -6,3 +6,4 @@ package com.jacqulin.gainly.core.domain.auth
 interface TokenValidator {
     suspend fun isAccessTokenValid(accessToken: String): Boolean
 }
+

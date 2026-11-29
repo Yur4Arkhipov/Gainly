@@ -1,6 +1,6 @@
-package com.jacqulin.gainly.core.domain.auth
+package com.jacqulin.gainly.core.data.auth
 
-import com.jacqulin.gainly.core.domain.model.AuthData
+import com.jacqulin.gainly.core.model.AuthData
 import kotlinx.coroutines.flow.Flow
 
 interface TokenStorage {

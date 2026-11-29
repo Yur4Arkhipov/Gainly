@@ -3,42 +3,34 @@ package com.jacqulin.gainly.core.data.repository.api
 import android.app.Activity
 import com.jacqulin.gainly.core.model.AuthData
 import com.jacqulin.gainly.core.util.Result
-import com.jacqulin.gainly.core.util.errors.AuthError
+import com.jacqulin.gainly.core.util.errors.AppError
 
 interface AuthRepository {
 
     suspend fun signIn(
         email: String,
         password: String
-    ): Result<AuthData, AuthError>
+    ): Result<AuthData, AppError>
 
     suspend fun signUp(
         email: String,
         password: String
-    ): Result<AuthData, AuthError>
+    ): Result<AuthData, AppError>
 
-    suspend fun sendCodeToEmail(
-        email: String
-    ): Result<Unit, AuthError>
+    suspend fun sendCodeToEmail(email: String): Result<Unit, AppError>
 
     suspend fun verifyCode(
         email: String,
         code: Int
-    ): Result<Unit, AuthError>
+    ): Result<Unit, AppError>
 
-    suspend fun signInGoogle(
-        googleIdToken: String
-    ): Result<AuthData, AuthError>
+    suspend fun signInGoogle(googleIdToken: String): Result<AuthData, AppError>
 
-    suspend fun getGoogleIdToken(
-        activity: Activity
-    ): Result<String, AuthError>
+    suspend fun getGoogleIdToken(activity: Activity): Result<String, AppError>
 
-    suspend fun logout(
-        refreshToken: String
-    ): Result<Unit, AuthError>
+    suspend fun logout(refreshToken: String): Result<Unit, AppError>
 
-    suspend fun signInTelegram(
-        json: String
-    ): Result<AuthData, AuthError>
+    suspend fun signInTelegram(json: String): Result<AuthData, AppError>
+
+    suspend fun refreshToken(refreshToken: String): Result<AuthData, AppError>
 }
