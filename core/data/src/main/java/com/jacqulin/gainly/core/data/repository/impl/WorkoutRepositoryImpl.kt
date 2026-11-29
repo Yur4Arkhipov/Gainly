@@ -8,7 +8,6 @@ import com.jacqulin.gainly.core.model.WorkoutId
 import com.jacqulin.gainly.core.network.source.api.WorkoutNetworkDataSource
 import com.jacqulin.gainly.core.util.Result
 import com.jacqulin.gainly.core.util.errors.AppError
-import com.jacqulin.gainly.core.util.errors.WorkoutError
 import javax.inject.Inject
 
 class WorkoutRepositoryImpl @Inject constructor(
@@ -19,7 +18,7 @@ class WorkoutRepositoryImpl @Inject constructor(
     override suspend fun createWorkout(
         accessToken: String,
         workout: Workout
-    ): Result<WorkoutId, WorkoutError> {
+    ): Result<WorkoutId, AppError> {
         return network.createWorkout(accessToken, workout)
     }
 
@@ -28,7 +27,7 @@ class WorkoutRepositoryImpl @Inject constructor(
         from: String,
         to: String,
         last: Int
-    ): Result<List<Workout>, WorkoutError> {
+    ): Result<List<Workout>, AppError> {
         return network.getWorkoutHistory(accessToken, from, to, last)
     }
 
@@ -45,7 +44,7 @@ class WorkoutRepositoryImpl @Inject constructor(
     override suspend fun getWorkoutById(
         accessToken: String,
         workoutId: String
-    ): Result<WorkoutById, WorkoutError> {
+    ): Result<WorkoutById, AppError> {
         return network.getWorkoutById(accessToken, workoutId)
     }
 

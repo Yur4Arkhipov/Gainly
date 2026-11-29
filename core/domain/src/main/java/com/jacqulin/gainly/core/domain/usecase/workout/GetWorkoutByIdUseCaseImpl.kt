@@ -1,10 +1,10 @@
-package com.jacqulin.gainly.core.data.usecase.workout
+package com.jacqulin.gainly.core.domain.usecase.workout
 
-import com.jacqulin.gainly.core.domain.auth.TokenStorage
-import com.jacqulin.gainly.core.domain.model.workout.WorkoutById
-import com.jacqulin.gainly.core.domain.repository.WorkoutRepository
-import com.jacqulin.gainly.core.domain.usecase.workout.GetWorkoutByIdUseCase
+import com.jacqulin.gainly.core.data.auth.TokenStorage
+import com.jacqulin.gainly.core.data.repository.api.WorkoutRepository
+import com.jacqulin.gainly.core.model.WorkoutById
 import com.jacqulin.gainly.core.util.Result
+import com.jacqulin.gainly.core.util.errors.AppError
 import com.jacqulin.gainly.core.util.errors.WorkoutError
 import kotlinx.coroutines.flow.firstOrNull
 import javax.inject.Inject
@@ -16,10 +16,10 @@ class GetWorkoutByIdUseCaseImpl @Inject constructor(
 
     override suspend fun invoke(
         workoutId: String
-    ): Result<WorkoutById, WorkoutError> {
+    ): Result<WorkoutById, AppError> {
         val accessToken = tokenStorage.tokens.firstOrNull()?.accessToken
             ?: return Result.Error(
-                WorkoutError.LocalError(WorkoutError.Local.TOKEN_NOT_FOUND)
+                AppError.LocalError(AppError.Local.TOKEN_NOT_FOUND)
             )
         return workoutRepository.getWorkoutById(
             accessToken = "Bearer $accessToken",

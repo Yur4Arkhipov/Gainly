@@ -11,7 +11,6 @@ import com.jacqulin.gainly.core.network.source.api.WorkoutNetworkDataSource
 import com.jacqulin.gainly.core.util.Result
 import com.jacqulin.gainly.core.util.errors.AppError
 import com.jacqulin.gainly.core.util.errors.ErrorHandler
-import com.jacqulin.gainly.core.util.errors.WorkoutError
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
@@ -26,7 +25,7 @@ internal class WorkoutNetworkDataSourceImpl @Inject constructor(
     override suspend fun createWorkout(
         accessToken: String,
         workout: Workout
-    ): Result<WorkoutId, WorkoutError> {
+    ): Result<WorkoutId, AppError> {
         return try {
             val request = workout.toCreateRequestDto()
             Log.d("WorkoutRepository", "Create workout request: $request")
@@ -35,7 +34,7 @@ internal class WorkoutNetworkDataSourceImpl @Inject constructor(
             Result.Success(response.toDomain())
         } catch (e: Throwable) {
             Log.d("WorkoutRepository", "Create workout error: $e")
-            Result.Error(ErrorHandler.mapWorkoutError(e))
+            Result.Error(ErrorHandler.mapAppError(e))
         }
     }
 
@@ -44,7 +43,7 @@ internal class WorkoutNetworkDataSourceImpl @Inject constructor(
         from: String,
         to: String,
         last: Int
-    ): Result<List<Workout>, WorkoutError> {
+    ): Result<List<Workout>, AppError> {
         return try {
             val response = workoutApiService.getWorkoutHistory(
                 accessToken = accessToken,
@@ -82,7 +81,7 @@ internal class WorkoutNetworkDataSourceImpl @Inject constructor(
             if (e is CancellationException) throw e
 
             Log.d("WorkoutRepository", "Get workout history error: $e")
-            Result.Error(ErrorHandler.mapWorkoutError(e))
+            Result.Error(ErrorHandler.mapAppError(e))
         }
     }
 
@@ -132,7 +131,7 @@ internal class WorkoutNetworkDataSourceImpl @Inject constructor(
     override suspend fun getWorkoutById(
         accessToken: String,
         workoutId: String
-    ): Result<WorkoutById, WorkoutError> {
+    ): Result<WorkoutById, AppError> {
         return try {
             val response = workoutApiService.getWorkoutById(
                 accessToken = accessToken,
@@ -144,7 +143,7 @@ internal class WorkoutNetworkDataSourceImpl @Inject constructor(
             Result.Success(result)
         } catch (e: Throwable) {
             Log.d("WorkoutRepository", "Get workout by id error: $e")
-            Result.Error(ErrorHandler.mapWorkoutError(e))
+            Result.Error(ErrorHandler.mapAppError(e))
         }
     }
 
