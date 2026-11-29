@@ -1,11 +1,11 @@
 package com.jacqulin.gainly.core.data.repository.impl
 
 import android.util.Log
-import com.jacqulin.gainly.core.data.local.dao.FriendDao
-import com.jacqulin.gainly.core.data.local.entity.FriendEntity
-import com.jacqulin.gainly.core.data.mappers.toDomain
-import com.jacqulin.gainly.core.data.mappers.toEntity
 import com.jacqulin.gainly.core.data.repository.api.FriendsRepository
+import com.jacqulin.gainly.core.database.dao.FriendDao
+import com.jacqulin.gainly.core.database.entity.FriendEntity
+import com.jacqulin.gainly.core.database.entity.toDomain
+import com.jacqulin.gainly.core.database.entity.toEntity
 import com.jacqulin.gainly.core.model.Friend
 import com.jacqulin.gainly.core.model.PendingUser
 import com.jacqulin.gainly.core.model.User

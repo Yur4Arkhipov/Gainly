@@ -39,6 +39,8 @@ dependencies {
     implementation(project(":core:util"))
     implementation(project(":core:model"))
     implementation(project(":core:network"))
+    implementation(project(":core:database"))
+    implementation(project(":core:datastore"))
 
     implementation(libs.retrofit)
     implementation(libs.retrofit2.converter.gson)
@@ -47,7 +49,7 @@ dependencies {
     ksp(libs.hilt.android.compiler)
 
     //Datastore
-    implementation(libs.androidx.datastore.preferences)
+    implementation(libs.datastore.preferences)
 
     // For jwt token decode
     implementation(libs.jwtdecode)

@@ -4,6 +4,8 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Button
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -41,6 +43,14 @@ fun RootScreen(viewModel: RootViewModel = hiltViewModel()) {
         RootUiState.Main -> {
             val appState = rememberAppState()
             App(appState = appState)
+        }
+        RootUiState.SessionCheckFailed -> Box(
+            modifier = Modifier.fillMaxSize(),
+            contentAlignment = Alignment.Center
+        ) {
+            Button(onClick = { viewModel.retrySessionCheck() }) {
+                Text("Повторить проверку")
+            }
         }
     }
 }

@@ -112,6 +112,7 @@ dependencies {
     implementation(project(":core:data"))
     implementation(project(":core:util"))
     implementation(project(":core:network"))
+    implementation(project(":core:datastore"))
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
@@ -136,9 +137,6 @@ dependencies {
     val okhttp_version = "4.12.0"
     implementation("com.squareup.okhttp3:okhttp:$okhttp_version")
     implementation("com.squareup.okhttp3:logging-interceptor:$okhttp_version")
-
-    //Datastore
-    implementation(libs.androidx.datastore.preferences)
 
     // Hilt, hilt navigation
     implementation(libs.hilt.android)

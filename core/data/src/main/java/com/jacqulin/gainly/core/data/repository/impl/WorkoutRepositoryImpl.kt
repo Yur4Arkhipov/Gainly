@@ -1,7 +1,7 @@
 package com.jacqulin.gainly.core.data.repository.impl
 
-import com.jacqulin.gainly.core.data.local.dao.WorkoutDao
 import com.jacqulin.gainly.core.data.repository.api.WorkoutRepository
+import com.jacqulin.gainly.core.database.dao.WorkoutDao
 import com.jacqulin.gainly.core.model.Workout
 import com.jacqulin.gainly.core.model.WorkoutById
 import com.jacqulin.gainly.core.model.WorkoutId

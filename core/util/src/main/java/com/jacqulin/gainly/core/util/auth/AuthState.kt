@@ -4,4 +4,5 @@ sealed class AuthState {
     object Loading : AuthState()
     object Authorized: AuthState()
     object Unauthorized: AuthState()
+    object SessionCheckFailed : AuthState()
 }
