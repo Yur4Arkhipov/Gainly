@@ -33,7 +33,7 @@ android {
 
 dependencies {
     implementation(project(":core:model"))
-    implementation(project(":core:util")) // TODO: for Response in the future
+    implementation(project(":core:util"))
     implementation(project(":core:data"))
 
     // Desugar

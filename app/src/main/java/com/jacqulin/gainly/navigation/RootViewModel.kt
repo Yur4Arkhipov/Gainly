@@ -32,6 +32,13 @@ class RootViewModel @Inject constructor(
         }
     }
 
+    fun retrySessionCheck() {
+        viewModelScope.launch {
+            _uiState.value = RootUiState.Loading
+            authManager.retrySessionCheck()
+        }
+    }
+
     private fun observeState() {
         viewModelScope.launch {
             val onboardingShown = onboardingDataStore.onboardingShown.first()
@@ -43,6 +50,7 @@ class RootViewModel @Inject constructor(
                         AuthState.Loading -> RootUiState.Loading
                         AuthState.Unauthorized -> RootUiState.Auth
                         AuthState.Authorized -> RootUiState.Main
+                        AuthState.SessionCheckFailed -> RootUiState.SessionCheckFailed
                     }
                 }
             }
@@ -55,4 +63,5 @@ sealed class RootUiState {
     object Onboarding : RootUiState()
     object Auth : RootUiState()
     object Main : RootUiState()
+    object SessionCheckFailed : RootUiState()
 }

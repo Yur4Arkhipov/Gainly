@@ -6,7 +6,7 @@ import jakarta.inject.Inject
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
-class TokenStorageImpl @Inject constructor(
+internal class TokenStorageImpl @Inject constructor(
     private val tokenDataStore: AuthTokensDataStore,
 ) : TokenStorage {
 
