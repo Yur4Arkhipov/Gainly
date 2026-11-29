@@ -1,18 +1,30 @@
 package com.jacqulin.gainly.core.domain.di
 
 import com.jacqulin.gainly.core.data.auth.TokenStorage
+import com.jacqulin.gainly.core.data.repository.api.AuthRepository
 import com.jacqulin.gainly.core.data.repository.api.WorkoutRepository
-import com.jacqulin.gainly.core.data.usecase.auth.ClearTokensUseCaseImpl
-import com.jacqulin.gainly.core.data.usecase.auth.GetGoogleIdTokenUseCaseImpl
-import com.jacqulin.gainly.core.data.usecase.auth.GetRefreshTokenUseCaseImpl
-import com.jacqulin.gainly.core.data.usecase.auth.LogoutUseCaseImpl
-import com.jacqulin.gainly.core.data.usecase.auth.SaveTokensUseCaseImpl
-import com.jacqulin.gainly.core.data.usecase.auth.SendCodeToEmailUseCaseImpl
-import com.jacqulin.gainly.core.data.usecase.auth.SignInGoogleUseCaseImpl
-import com.jacqulin.gainly.core.data.usecase.auth.SignInTelegramUseCaseImpl
-import com.jacqulin.gainly.core.data.usecase.auth.SignInUseCaseImpl
-import com.jacqulin.gainly.core.data.usecase.auth.SignUpUseCaseImpl
-import com.jacqulin.gainly.core.data.usecase.auth.VerifyCodeUseCaseImpl
+import com.jacqulin.gainly.core.domain.usecase.auth.api.ClearTokensUseCase
+import com.jacqulin.gainly.core.domain.usecase.auth.api.GetGoogleIdTokenUseCase
+import com.jacqulin.gainly.core.domain.usecase.auth.api.GetRefreshTokenUseCase
+import com.jacqulin.gainly.core.domain.usecase.auth.api.LogoutUseCase
+import com.jacqulin.gainly.core.domain.usecase.auth.api.SaveTokensUseCase
+import com.jacqulin.gainly.core.domain.usecase.auth.api.SendCodeToEmailUseCase
+import com.jacqulin.gainly.core.domain.usecase.auth.api.SignInGoogleUseCase
+import com.jacqulin.gainly.core.domain.usecase.auth.api.SignInTelegramUseCase
+import com.jacqulin.gainly.core.domain.usecase.auth.api.SignInUseCase
+import com.jacqulin.gainly.core.domain.usecase.auth.api.SignUpUseCase
+import com.jacqulin.gainly.core.domain.usecase.auth.api.VerifyCodeUseCase
+import com.jacqulin.gainly.core.domain.usecase.auth.impl.ClearTokensUseCaseImpl
+import com.jacqulin.gainly.core.domain.usecase.auth.impl.GetGoogleIdTokenUseCaseImpl
+import com.jacqulin.gainly.core.domain.usecase.auth.impl.GetRefreshTokenUseCaseImpl
+import com.jacqulin.gainly.core.domain.usecase.auth.impl.LogoutUseCaseImpl
+import com.jacqulin.gainly.core.domain.usecase.auth.impl.SaveTokensUseCaseImpl
+import com.jacqulin.gainly.core.domain.usecase.auth.impl.SendCodeToEmailUseCaseImpl
+import com.jacqulin.gainly.core.domain.usecase.auth.impl.SignInGoogleUseCaseImpl
+import com.jacqulin.gainly.core.domain.usecase.auth.impl.SignInTelegramUseCaseImpl
+import com.jacqulin.gainly.core.domain.usecase.auth.impl.SignInUseCaseImpl
+import com.jacqulin.gainly.core.domain.usecase.auth.impl.SignUpUseCaseImpl
+import com.jacqulin.gainly.core.domain.usecase.auth.impl.VerifyCodeUseCaseImpl
 import com.jacqulin.gainly.core.domain.usecase.workout.CreateWorkoutUseCase
 import com.jacqulin.gainly.core.domain.usecase.workout.CreateWorkoutUseCaseImpl
 import com.jacqulin.gainly.core.domain.usecase.workout.GetWorkoutByIdUseCase
@@ -34,57 +46,57 @@ object UseCaseModule {
 
     // Auth Use Cases
     @Provides
-    fun provideSignInUseCase(repository: AuthRepository) : SignInUseCase {
+    internal fun provideSignInUseCase(repository: AuthRepository) : SignInUseCase {
         return SignInUseCaseImpl(repository)
     }
 
     @Provides
-    fun provideSignUpUseCase(repository: AuthRepository) : SignUpUseCase {
+    internal fun provideSignUpUseCase(repository: AuthRepository) : SignUpUseCase {
         return SignUpUseCaseImpl(repository)
     }
 
     @Provides
-    fun provideSaveTokensUseCase(tokenStorage: TokenStorage): SaveTokensUseCase {
+    internal fun provideSaveTokensUseCase(tokenStorage: TokenStorage): SaveTokensUseCase {
         return SaveTokensUseCaseImpl(tokenStorage)
     }
 
     @Provides
-    fun provideSendCodeToEmailUseCase(repository: AuthRepository) : SendCodeToEmailUseCase {
+    internal fun provideSendCodeToEmailUseCase(repository: AuthRepository) : SendCodeToEmailUseCase {
         return SendCodeToEmailUseCaseImpl(repository)
     }
 
     @Provides
-    fun provideVerifyCodeUseCase(repository: AuthRepository) : VerifyCodeUseCase {
+    internal fun provideVerifyCodeUseCase(repository: AuthRepository) : VerifyCodeUseCase {
         return VerifyCodeUseCaseImpl(repository)
     }
 
     @Provides
-    fun provideSignInGoogleUseCase(repository: AuthRepository) : SignInGoogleUseCase {
+    internal fun provideSignInGoogleUseCase(repository: AuthRepository) : SignInGoogleUseCase {
         return SignInGoogleUseCaseImpl(repository)
     }
 
     @Provides
-    fun provideGetTokenUseCase(repository: AuthRepository) : GetGoogleIdTokenUseCase {
+    internal fun provideGetTokenUseCase(repository: AuthRepository) : GetGoogleIdTokenUseCase {
         return GetGoogleIdTokenUseCaseImpl(repository)
     }
 
     @Provides
-    fun provideClearTokensUseCase(tokenStorage: TokenStorage) : ClearTokensUseCase {
+    internal fun provideClearTokensUseCase(tokenStorage: TokenStorage) : ClearTokensUseCase {
         return ClearTokensUseCaseImpl(tokenStorage)
     }
 
     @Provides
-    fun provideGetRefreshTokenUseCase(tokenStorage: TokenStorage) : GetRefreshTokenUseCase {
+    internal fun provideGetRefreshTokenUseCase(tokenStorage: TokenStorage) : GetRefreshTokenUseCase {
         return GetRefreshTokenUseCaseImpl(tokenStorage)
     }
 
     @Provides
-    fun provideSignInTelegramUseCase(repository: AuthRepository) : SignInTelegramUseCase {
+    internal fun provideSignInTelegramUseCase(repository: AuthRepository) : SignInTelegramUseCase {
         return SignInTelegramUseCaseImpl(repository)
     }
 
     @Provides
-    fun provideLogoutUseCase(
+    internal fun provideLogoutUseCase(
         repository: AuthRepository,
         getRefreshTokensUseCase: GetRefreshTokenUseCase
     ) : LogoutUseCase {

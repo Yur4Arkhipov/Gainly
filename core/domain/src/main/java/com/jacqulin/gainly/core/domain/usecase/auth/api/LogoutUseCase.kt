@@ -1,4 +1,4 @@
-package com.jacqulin.gainly.core.domain.usecase.auth
+package com.jacqulin.gainly.core.domain.usecase.auth.api
 
 import com.jacqulin.gainly.core.util.Result
 import com.jacqulin.gainly.core.util.errors.AppError

@@ -1,12 +1,12 @@
-package com.jacqulin.gainly.core.data.usecase.auth
+package com.jacqulin.gainly.core.domain.usecase.auth.impl
 
 import com.jacqulin.gainly.core.data.repository.api.AuthRepository
-import com.jacqulin.gainly.core.domain.usecase.auth.SendCodeToEmailUseCase
+import com.jacqulin.gainly.core.domain.usecase.auth.api.SendCodeToEmailUseCase
 import com.jacqulin.gainly.core.util.Result
 import com.jacqulin.gainly.core.util.errors.AppError
 import javax.inject.Inject
 
-class SendCodeToEmailUseCaseImpl @Inject constructor(
+internal class SendCodeToEmailUseCaseImpl @Inject constructor(
     private val authRepository: AuthRepository
 ) : SendCodeToEmailUseCase {
 

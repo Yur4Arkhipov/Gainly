@@ -1,13 +1,13 @@
-package com.jacqulin.gainly.core.data.usecase.auth
+package com.jacqulin.gainly.core.domain.usecase.auth.impl
 
 import android.app.Activity
 import com.jacqulin.gainly.core.data.repository.api.AuthRepository
-import com.jacqulin.gainly.core.domain.usecase.auth.GetGoogleIdTokenUseCase
+import com.jacqulin.gainly.core.domain.usecase.auth.api.GetGoogleIdTokenUseCase
 import com.jacqulin.gainly.core.util.Result
 import com.jacqulin.gainly.core.util.errors.AppError
 import jakarta.inject.Inject
 
-class GetGoogleIdTokenUseCaseImpl @Inject constructor(
+internal class GetGoogleIdTokenUseCaseImpl @Inject constructor(
     private val authRepository: AuthRepository
 ) : GetGoogleIdTokenUseCase {
 

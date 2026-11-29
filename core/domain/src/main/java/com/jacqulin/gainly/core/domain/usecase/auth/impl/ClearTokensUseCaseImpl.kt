@@ -1,10 +1,10 @@
-package com.jacqulin.gainly.core.data.usecase.auth
+package com.jacqulin.gainly.core.domain.usecase.auth.impl
 
 import com.jacqulin.gainly.core.data.auth.TokenStorage
-import com.jacqulin.gainly.core.domain.usecase.auth.ClearTokensUseCase
+import com.jacqulin.gainly.core.domain.usecase.auth.api.ClearTokensUseCase
 import jakarta.inject.Inject
 
-class ClearTokensUseCaseImpl @Inject constructor(
+internal class ClearTokensUseCaseImpl @Inject constructor(
     private val tokenStorage: TokenStorage
 ) : ClearTokensUseCase {
 

@@ -1,12 +1,12 @@
-package com.jacqulin.gainly.core.data.usecase.auth
+package com.jacqulin.gainly.core.domain.usecase.auth.impl
 
 import android.util.Log
 import com.jacqulin.gainly.core.data.auth.TokenStorage
-import com.jacqulin.gainly.core.domain.usecase.auth.GetRefreshTokenUseCase
+import com.jacqulin.gainly.core.domain.usecase.auth.api.GetRefreshTokenUseCase
 import kotlinx.coroutines.flow.firstOrNull
 import javax.inject.Inject
 
-class GetRefreshTokenUseCaseImpl @Inject constructor(
+internal class GetRefreshTokenUseCaseImpl @Inject constructor(
     private val tokenStorage: TokenStorage
 ) : GetRefreshTokenUseCase {
 

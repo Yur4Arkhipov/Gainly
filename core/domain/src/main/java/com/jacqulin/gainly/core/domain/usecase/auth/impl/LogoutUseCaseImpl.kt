@@ -1,13 +1,13 @@
-package com.jacqulin.gainly.core.data.usecase.auth
+package com.jacqulin.gainly.core.domain.usecase.auth.impl
 
 import com.jacqulin.gainly.core.data.repository.api.AuthRepository
-import com.jacqulin.gainly.core.domain.usecase.auth.GetRefreshTokenUseCase
-import com.jacqulin.gainly.core.domain.usecase.auth.LogoutUseCase
+import com.jacqulin.gainly.core.domain.usecase.auth.api.GetRefreshTokenUseCase
+import com.jacqulin.gainly.core.domain.usecase.auth.api.LogoutUseCase
 import com.jacqulin.gainly.core.util.Result
 import com.jacqulin.gainly.core.util.errors.AppError
 import javax.inject.Inject
 
-class LogoutUseCaseImpl @Inject constructor(
+internal class LogoutUseCaseImpl @Inject constructor(
     private val authRepository: AuthRepository,
     private val getRefreshTokenUseCase: GetRefreshTokenUseCase
 ) : LogoutUseCase {
