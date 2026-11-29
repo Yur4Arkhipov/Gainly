@@ -1,7 +1,7 @@
 package com.jacqulin.gainly.core.domain.usecase.history
 
-import com.jacqulin.gainly.core.domain.auth.TokenStorage
-import com.jacqulin.gainly.core.domain.repository.WorkoutRepository
+import com.jacqulin.gainly.core.data.auth.TokenStorage
+import com.jacqulin.gainly.core.data.repository.api.WorkoutRepository
 import com.jacqulin.gainly.core.util.Result
 import com.jacqulin.gainly.core.util.errors.AppError
 import kotlinx.coroutines.flow.firstOrNull
