@@ -1,4 +1,4 @@
-package com.jacqulin.gainly.core.data.remote.dto.friends
+package com.jacqulin.gainly.core.network.dto.friends
 
 import kotlinx.serialization.Serializable
 

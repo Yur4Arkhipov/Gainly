@@ -1,4 +1,4 @@
-package com.jacqulin.gainly.core.data.remote.dto.workout
+package com.jacqulin.gainly.core.network.dto.workout
 
 import com.google.gson.annotations.SerializedName
 import kotlinx.serialization.Serializable

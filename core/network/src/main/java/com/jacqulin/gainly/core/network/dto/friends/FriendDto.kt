@@ -1,9 +1,9 @@
-package com.jacqulin.gainly.core.data.remote.dto.friends
+package com.jacqulin.gainly.core.network.dto.friends
 
 import kotlinx.serialization.Serializable
 
 @Serializable
-data class UserDto(
+data class FriendDto(
     val id: String,
     val username: String,
     val registrationDate: String

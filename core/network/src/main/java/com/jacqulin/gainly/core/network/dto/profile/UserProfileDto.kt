@@ -1,4 +1,4 @@
-package com.jacqulin.gainly.core.data.remote.dto.user
+package com.jacqulin.gainly.core.network.dto.profile
 
 import com.google.gson.annotations.SerializedName
 import com.jacqulin.gainly.core.model.UserProfile

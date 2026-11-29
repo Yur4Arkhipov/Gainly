@@ -1,8 +1,8 @@
-package com.jacqulin.gainly.core.data.remote.dto.auth
+package com.jacqulin.gainly.core.network.dto.auth
 
 import kotlinx.serialization.Serializable
 
 @Serializable
-data class RefreshTokenDto(
+data class LogoutRequestDto(
     val refreshToken: String
 )

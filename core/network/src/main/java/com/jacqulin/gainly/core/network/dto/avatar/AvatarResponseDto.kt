@@ -1,4 +1,4 @@
-package com.jacqulin.gainly.core.data.remote.dto.avatar
+package com.jacqulin.gainly.core.network.dto.avatar
 
 import kotlinx.serialization.Serializable
 

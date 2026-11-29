@@ -1,4 +1,4 @@
-package com.jacqulin.gainly.core.data.remote.dto.auth
+package com.jacqulin.gainly.core.network.dto.auth
 
 import com.google.gson.annotations.SerializedName
 import kotlinx.serialization.SerialName
