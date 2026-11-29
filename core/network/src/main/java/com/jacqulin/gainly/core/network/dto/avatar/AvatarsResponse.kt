@@ -3,6 +3,6 @@ package com.jacqulin.gainly.core.network.dto.avatar
 import kotlinx.serialization.Serializable
 
 @Serializable
-data class AvatarsResponse(
+internal data class AvatarsResponse(
     val avatars: Map<String, String>
 )

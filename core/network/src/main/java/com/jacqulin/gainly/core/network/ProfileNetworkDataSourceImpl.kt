@@ -9,8 +9,8 @@ import com.jacqulin.gainly.core.util.errors.AppError
 import com.jacqulin.gainly.core.util.errors.ErrorHandler
 import javax.inject.Inject
 
-class ProfileNetworkDataSourceImpl @Inject constructor(
-    private val network: ProfileNetworkDataSource
+internal class ProfileNetworkDataSourceImpl @Inject constructor(
+    private val api: UserApiService
 ): ProfileNetworkDataSource {
 
     override suspend fun changeUsername(

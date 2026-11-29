@@ -7,7 +7,7 @@ import retrofit2.http.GET
  *
  * Used to send a lightweight request to the server to wake up it
  */
-interface HealthApiService {
+internal interface HealthApiService {
 
     /**
      * Sends a GET request to the `/health/ping` endpoint.

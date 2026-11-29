@@ -13,7 +13,7 @@ import kotlinx.serialization.Serializable
  * @param isOwnWeight флаг использования собственного веса
  */
 @Serializable
-data class SetDto(
+internal data class SetDto(
     @SerializedName("reps") val reps: Int,
     @SerializedName("weight") val weight: Int,
     @SerializedName("isOwnWeight") val isOwnWeight: Boolean

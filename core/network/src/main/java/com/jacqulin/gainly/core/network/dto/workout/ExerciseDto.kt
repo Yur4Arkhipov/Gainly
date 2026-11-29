@@ -12,7 +12,7 @@ import kotlinx.serialization.Serializable
  * @param sets Список подходов.
  */
 @Serializable
-data class ExerciseDto(
+internal data class ExerciseDto(
     @SerializedName("name") val title: String,
     @SerializedName("sets") val sets: List<SetDto>
 )

@@ -7,7 +7,7 @@ import retrofit2.http.GET
 import retrofit2.http.Header
 import retrofit2.http.PATCH
 
-interface UserApiService {
+internal interface UserApiService {
 
      /**
      * Получение информации о пользователе

@@ -16,7 +16,7 @@ import kotlinx.serialization.Serializable
  * @param exercises список упражнений
  */
 @Serializable
-data class WorkoutByIdDto(
+internal data class WorkoutByIdDto(
     @SerializedName("date") val date: String,
     @SerializedName("id") val workoutId: String,
     @SerializedName("exercises") val exercises: List<ExerciseDto>

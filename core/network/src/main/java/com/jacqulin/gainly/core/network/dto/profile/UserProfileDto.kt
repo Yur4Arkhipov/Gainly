@@ -5,7 +5,7 @@ import com.jacqulin.gainly.core.model.UserProfile
 import kotlinx.serialization.Serializable
 
 @Serializable
-data class UserProfileDto(
+internal data class UserProfileDto(
     @SerializedName("nickname")
     val nickname: String,
     @SerializedName("email")

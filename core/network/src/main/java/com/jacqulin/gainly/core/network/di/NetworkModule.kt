@@ -25,7 +25,7 @@ object NetworkModule {
 
     @Provides
     @Singleton
-    fun provideLoggingInterceptor(): HttpLoggingInterceptor =
+    internal fun provideLoggingInterceptor(): HttpLoggingInterceptor =
         HttpLoggingInterceptor { message ->
             Log.d("Gainly", message)
         }.apply {
@@ -40,7 +40,7 @@ object NetworkModule {
 
     @Provides
     @Singleton
-    fun provideOkHttpClient(
+    internal fun provideOkHttpClient(
         logging: HttpLoggingInterceptor
     ): OkHttpClient =
         OkHttpClient.Builder()
@@ -51,7 +51,7 @@ object NetworkModule {
             .build()
 
     @Provides
-    fun provideRetrofit(client: OkHttpClient): Retrofit {
+    internal fun provideRetrofit(client: OkHttpClient): Retrofit {
         return Retrofit.Builder()
 //            .baseUrl("https://gainly.site/")
             .baseUrl("https://fitness-app-api-gateway.fly.dev")
@@ -62,7 +62,7 @@ object NetworkModule {
 
     @Provides
     @Named("AvatarRetrofit")
-    fun provideAvatarRetrofit(client: OkHttpClient): Retrofit {
+    internal fun provideAvatarRetrofit(client: OkHttpClient): Retrofit {
         return Retrofit.Builder()
             .baseUrl("https://gainly-avatars.fly.dev/")
             .client(client)
@@ -71,34 +71,34 @@ object NetworkModule {
     }
 
     @Provides
-    fun provideAuthApiService(retrofit: Retrofit): AuthApiService {
+    internal fun provideAuthApiService(retrofit: Retrofit): AuthApiService {
         return retrofit.create(AuthApiService::class.java)
     }
 
     @Provides
-    fun provideHealthApiService(retrofit: Retrofit): HealthApiService {
+    internal fun provideHealthApiService(retrofit: Retrofit): HealthApiService {
         return retrofit.create(HealthApiService::class.java)
     }
 
     @Provides
-    fun provideFriendsApiService(retrofit: Retrofit): FriendsApiService {
+    internal fun provideFriendsApiService(retrofit: Retrofit): FriendsApiService {
         return retrofit.create(FriendsApiService::class.java)
     }
 
     @Provides
-    fun provideWorkoutApiService(retrofit: Retrofit): WorkoutApiService {
+    internal fun provideWorkoutApiService(retrofit: Retrofit): WorkoutApiService {
         return retrofit.create(WorkoutApiService::class.java)
     }
 
     @Provides
-    fun provideAvatarApiService(
+    internal fun provideAvatarApiService(
         @Named("AvatarRetrofit") retrofit: Retrofit
     ): AvatarApiService {
         return retrofit.create(AvatarApiService::class.java)
     }
 
     @Provides
-    fun provideUserApiService(retrofit: Retrofit): UserApiService {
+    internal fun provideUserApiService(retrofit: Retrofit): UserApiService {
         return retrofit.create(UserApiService::class.java)
     }
 }

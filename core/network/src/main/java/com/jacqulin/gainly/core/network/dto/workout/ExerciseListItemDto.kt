@@ -13,7 +13,7 @@ import kotlinx.serialization.Serializable
  * @param  sets список потворений
  */
 @Serializable
-data class ExerciseListItemDto(
+internal data class ExerciseListItemDto(
     @SerializedName("id") val exerciseId: String,
     @SerializedName("workoutId") val workoutId: String,
     @SerializedName("name") val title: String,

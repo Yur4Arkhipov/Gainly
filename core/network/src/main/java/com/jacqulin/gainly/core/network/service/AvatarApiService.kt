@@ -8,7 +8,7 @@ import retrofit2.http.Header
 import retrofit2.http.POST
 import retrofit2.http.Query
 
-interface AvatarApiService {
+internal interface AvatarApiService {
 
     @GET("api/avatar")
     suspend fun getAvatar(

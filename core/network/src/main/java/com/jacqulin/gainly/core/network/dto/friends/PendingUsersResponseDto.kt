@@ -1,3 +1,3 @@
 package com.jacqulin.gainly.core.network.dto.friends
 
-typealias PendingUsersResponseDto = List<PendingUserDto>
+internal typealias PendingUsersResponseDto = List<PendingUserDto>

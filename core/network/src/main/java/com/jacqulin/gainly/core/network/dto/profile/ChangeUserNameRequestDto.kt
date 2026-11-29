@@ -4,7 +4,7 @@ import com.google.gson.annotations.SerializedName
 import kotlinx.serialization.Serializable
 
 @Serializable
-data class ChangeUserNameRequestDto(
+internal data class ChangeUserNameRequestDto(
     @SerializedName("newUsername")
     val newUsername: String
 )

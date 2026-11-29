@@ -16,7 +16,7 @@ import kotlinx.serialization.Serializable
  * @param title название повторения
  */
 @Serializable
-data class SetListItemDto(
+internal data class SetListItemDto(
     @SerializedName("id") val setId: String,
     @SerializedName("workoutExerciseId") val exerciseId: String,
     @SerializedName("reps") val reps: Int,

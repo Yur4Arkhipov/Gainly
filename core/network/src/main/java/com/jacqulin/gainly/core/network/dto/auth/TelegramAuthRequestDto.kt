@@ -5,7 +5,7 @@ import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
 @Serializable
-data class TelegramAuthRequestDto(
+internal data class TelegramAuthRequestDto(
     @SerializedName("id")
     val id: Long,
 

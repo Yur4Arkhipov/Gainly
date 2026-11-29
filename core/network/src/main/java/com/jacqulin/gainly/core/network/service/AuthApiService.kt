@@ -12,7 +12,7 @@ import retrofit2.http.HTTP
 import retrofit2.http.POST
 import retrofit2.http.Path
 
-interface AuthApiService {
+internal interface AuthApiService {
 
     @POST("auth/api/auth/login")
     suspend fun login(
