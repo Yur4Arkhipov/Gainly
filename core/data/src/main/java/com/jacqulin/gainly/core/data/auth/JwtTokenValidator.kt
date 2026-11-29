@@ -20,4 +20,10 @@ internal class JwtTokenValidator @Inject constructor() : TokenValidator {
             false
         }
     }
+
+    override fun accessTokenExpiresAtMillis(accessToken: String): Long? = try {
+        JWT(accessToken).expiresAt?.time
+    } catch (_: Exception) {
+        null
+    }
 }

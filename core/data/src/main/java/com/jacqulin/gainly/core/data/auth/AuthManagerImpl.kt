@@ -10,18 +10,19 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flatMapLatest
-import kotlinx.coroutines.flow.mapLatest
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.stateIn
+import java.util.concurrent.TimeUnit
 import javax.inject.Inject
 import javax.inject.Singleton
+import kotlin.time.Duration.Companion.milliseconds
 
-/**
- * The class is designed to obtain an authorization state
- */
 @Singleton
 internal class AuthManagerImpl @Inject constructor(
     private val tokenStorage: TokenStorage,
@@ -37,57 +38,54 @@ internal class AuthManagerImpl @Inject constructor(
 
     @OptIn(ExperimentalCoroutinesApi::class)
     override val authState: StateFlow<AuthState> = retrySignal
-        .flatMapLatest { tokenStorage.tokens }
-        .mapLatest { tokens ->
-            when {
-                tokens.refreshToken.isBlank() || tokens.accessToken.isBlank() -> {
-                    Log.d("AuthManager", "No tokens found -> Unauthorized")
-                    AuthState.Unauthorized
-                }
-                tokenValidator.isAccessTokenValid(tokens.accessToken) -> {
-                    Log.d("AuthManager", "Access token valid -> Authorized")
-                    AuthState.Authorized
-                }
-                else -> {
-                    try {
-                        Log.d("AuthManager", "Access token expired -> Refreshing token...")
-                        when (val result = repository.refreshToken(tokens.refreshToken)) {
-                            is Result.Success -> {
-                                tokenStorage.saveTokens(result.data)
-                                Log.d("AuthManager", "Token refreshed successfully -> Authorized")
-                                AuthState.Authorized
-                            }
+        .combine(tokenStorage.tokens) { _, tokens -> tokens }
+        .flatMapLatest { tokens -> flow {
+            if (tokens.accessToken.isBlank() || tokens.refreshToken.isBlank()) {
+                emit(AuthState.Unauthorized)
+                return@flow
+            }
 
-                            is Result.Error -> {
-                                when (val error = result.error) {
-                                    is AppError.HttpError -> if (error.type == AppError.Http.UNAUTHORIZED) {
-                                        tokenStorage.clearTokens()
-                                        Log.d("AuthManager", "Token refreshing 401 -> Unauthorized")
-                                        AuthState.Unauthorized
-                                    } else {
-                                        Log.d("AuthManager", "Token refreshing session failed -> SessionCheckFailed")
-                                        AuthState.SessionCheckFailed
-                                    }
-                                    else ->  {
-                                        Log.d("AuthManager", "Token refreshing session failed -> SessionCheckFailed")
-                                        AuthState.SessionCheckFailed
-                                    }
-                                }
-                            }
+            val expiresAt = tokenValidator.accessTokenExpiresAtMillis(tokens.accessToken)
+            val waitMillis = expiresAt
+                ?.minus(REFRESH_EARLY_MILLIS)
+                ?.minus(System.currentTimeMillis()) ?: 0L
+
+            if (waitMillis > 0) {
+                emit(AuthState.Authorized)
+                delay(waitMillis.milliseconds)
+            }
+
+            try {
+                when (val result = repository.refreshToken(tokens.refreshToken)) {
+                    is Result.Success -> {
+                        tokenStorage.saveTokens(result.data)
+                        emit(AuthState.Authorized)
+                    }
+                    is Result.Error -> {
+                        val error = result.error
+                        if (error is AppError.HttpError && error.type == AppError.Http.UNAUTHORIZED) {
+                            tokenStorage.clearTokens()
+                            emit(AuthState.Unauthorized)
+                        } else {
+                            emit(AuthState.SessionCheckFailed)
                         }
-                    } catch (e: CancellationException) {
-                        Log.e("AuthManager", "CancellationException", e)
-                        throw e
-                    } catch (e: Exception) {
-                        Log.d("AuthManager", "Token refreshing session failed -> SessionCheckFailed", e)
-                        AuthState.SessionCheckFailed
                     }
                 }
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (error: Exception) {
+                Log.w(TAG, "Session refresh failed", error)
+                emit(AuthState.SessionCheckFailed)
             }
-        }
+        } }
         .stateIn(
             scope = CoroutineScope(SupervisorJob() + Dispatchers.IO),
             started = SharingStarted.Eagerly,
             initialValue = AuthState.Loading
         )
+
+    private companion object {
+        const val TAG = "AuthManager"
+        val REFRESH_EARLY_MILLIS = TimeUnit.SECONDS.toMillis(60)
+    }
 }

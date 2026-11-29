@@ -5,5 +5,6 @@ package com.jacqulin.gainly.core.data.auth
  */
 interface TokenValidator {
     suspend fun isAccessTokenValid(accessToken: String): Boolean
+    fun accessTokenExpiresAtMillis(accessToken: String): Long?
 }
 
