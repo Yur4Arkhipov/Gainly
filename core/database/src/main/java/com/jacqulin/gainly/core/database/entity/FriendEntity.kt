@@ -1,4 +1,4 @@
-package com.jacqulin.gainly.core.data.local.entity
+package com.jacqulin.gainly.core.database.entity
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey

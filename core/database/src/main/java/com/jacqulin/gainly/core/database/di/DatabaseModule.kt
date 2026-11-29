@@ -1,10 +1,10 @@
-package com.jacqulin.gainly.core.data.di
+package com.jacqulin.gainly.core.database.di
 
 import android.content.Context
 import androidx.room.Room
-import com.jacqulin.gainly.core.data.local.dao.FriendDao
-import com.jacqulin.gainly.core.data.local.dao.WorkoutDao
-import com.jacqulin.gainly.core.data.local.database.AppDatabase
+import com.jacqulin.gainly.core.database.GainlyDatabase
+import com.jacqulin.gainly.core.database.dao.FriendDao
+import com.jacqulin.gainly.core.database.dao.WorkoutDao
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -18,10 +18,10 @@ object DatabaseModule {
 
     @Provides
     @Singleton
-    fun provideDatabase(@ApplicationContext context: Context): AppDatabase {
+    internal fun provideDatabase(@ApplicationContext context: Context): GainlyDatabase {
         val db = Room.databaseBuilder(
             context,
-            AppDatabase::class.java,
+            GainlyDatabase::class.java,
             "db"
         )
             .fallbackToDestructiveMigration(true)
@@ -31,8 +31,8 @@ object DatabaseModule {
     }
 
     @Provides
-    fun provideFriendDao(db: AppDatabase): FriendDao = db.friendDao()
+    internal fun provideFriendDao(db: GainlyDatabase): FriendDao = db.friendDao()
 
     @Provides
-    fun provideWorkoutDao(db: AppDatabase): WorkoutDao = db.workoutDao()
+    internal fun provideWorkoutDao(db: GainlyDatabase): WorkoutDao = db.workoutDao()
 }

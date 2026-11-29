@@ -9,8 +9,10 @@ composeBom = "2026.09.00"
 ksp = "2.3.10"
 uiTooling = "1.12.1"
 
-# Data
+# Room
 room = "2.8.5"
+
+# Datadtore
 datastorePreferences = "1.2.1"
 
 # Coil
@@ -120,3 +122,6 @@ android-library = { id = "com.android.library", version.ref = "agp" }
 ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
 hilt = { id = "com.google.dagger.hilt.android", version.ref = "hilt" }
 kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlinSerialization" }
+
+# Room
+room = { id = "androidx.room", version.ref = "room" }

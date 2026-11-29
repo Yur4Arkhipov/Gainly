@@ -1,14 +1,11 @@
-package com.jacqulin.gainly.core.data.local.dao
+package com.jacqulin.gainly.core.database.dao
 
 import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
-import androidx.room.Query
-import androidx.room.Transaction
-import com.jacqulin.gainly.core.data.local.entity.ExerciseEntity
-import com.jacqulin.gainly.core.data.local.entity.WorkoutEntity
-import com.jacqulin.gainly.core.data.local.entity.WorkoutSetEntity
-import kotlinx.coroutines.flow.Flow
+import com.jacqulin.gainly.core.database.entity.ExerciseEntity
+import com.jacqulin.gainly.core.database.entity.SetEntity
+import com.jacqulin.gainly.core.database.entity.WorkoutEntity
 
 @Dao
 interface WorkoutDao {
@@ -32,7 +29,7 @@ interface WorkoutDao {
     suspend fun insertExercises(exercises: List<ExerciseEntity>)
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
-    suspend fun insertSets(sets: List<WorkoutSetEntity>)
+    suspend fun insertSets(sets: List<SetEntity>)
 
 //    @Query("DELETE FROM workouts WHERE id = :workoutId")
 //    suspend fun deleteWorkout(workoutId: String)

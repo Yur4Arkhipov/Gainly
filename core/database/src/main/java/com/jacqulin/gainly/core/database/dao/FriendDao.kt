@@ -1,17 +1,17 @@
-package com.jacqulin.gainly.core.data.local.dao
+package com.jacqulin.gainly.core.database.dao
 
 import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
-import com.jacqulin.gainly.core.data.local.entity.FriendEntity
+import com.jacqulin.gainly.core.database.entity.FriendEntity
 import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface FriendDao {
 
     @Query("""
-        SELECT * FROM friends 
+        SELECT * FROM friends
         WHERE :query = '' OR LOWER(username) LIKE '%' || LOWER(:query) || '%'
     """)
     fun observeFriends(query: String): Flow<List<FriendEntity>>
