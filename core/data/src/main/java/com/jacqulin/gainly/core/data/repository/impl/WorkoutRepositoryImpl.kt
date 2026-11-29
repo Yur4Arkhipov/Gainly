@@ -10,7 +10,7 @@ import com.jacqulin.gainly.core.util.Result
 import com.jacqulin.gainly.core.util.errors.AppError
 import javax.inject.Inject
 
-class WorkoutRepositoryImpl @Inject constructor(
+internal class WorkoutRepositoryImpl @Inject constructor(
     private val network: WorkoutNetworkDataSource,
     private val workoutDao: WorkoutDao
 ) : WorkoutRepository {

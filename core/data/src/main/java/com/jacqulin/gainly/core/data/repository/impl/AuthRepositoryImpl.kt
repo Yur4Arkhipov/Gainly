@@ -15,7 +15,7 @@ import com.jacqulin.gainly.core.util.errors.AppError
 import com.jacqulin.gainly.core.util.errors.ErrorHandler
 import jakarta.inject.Inject
 
-class AuthRepositoryImpl @Inject constructor(
+internal class AuthRepositoryImpl @Inject constructor(
     private val network: AuthNetworkDataSource,
     private val credentialManager: CredentialManager,
 ): AuthRepository {

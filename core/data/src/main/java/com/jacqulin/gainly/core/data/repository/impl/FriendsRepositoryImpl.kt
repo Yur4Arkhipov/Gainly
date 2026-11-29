@@ -15,7 +15,7 @@ import com.jacqulin.gainly.core.util.errors.AppError
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
-class FriendsRepositoryImpl(
+internal class FriendsRepositoryImpl(
     private val network: FriendsNetworkDataSource,
     private val friendDao: FriendDao
 ) : FriendsRepository {

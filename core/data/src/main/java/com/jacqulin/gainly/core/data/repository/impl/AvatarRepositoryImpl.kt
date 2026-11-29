@@ -4,7 +4,7 @@ import com.jacqulin.gainly.core.data.repository.api.AvatarRepository
 import com.jacqulin.gainly.core.network.source.api.AvatarNetworkDataSource
 import javax.inject.Inject
 
-class AvatarRepositoryImpl @Inject constructor(
+internal class AvatarRepositoryImpl @Inject constructor(
     val network: AvatarNetworkDataSource
 ): AvatarRepository {
 
