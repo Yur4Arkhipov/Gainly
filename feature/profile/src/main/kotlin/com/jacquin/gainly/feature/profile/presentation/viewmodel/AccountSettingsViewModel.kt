@@ -2,7 +2,6 @@ package com.jacquin.gainly.feature.profile.presentation.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.jacquin.gainly.feature.profile.presentation.model.ProfileEffect
 import com.jacquin.gainly.feature.profile.presentation.model.accountsettings.AccountSettingsEffect
 import com.jacquin.gainly.feature.profile.presentation.model.accountsettings.AccountSettingsEvent
 import com.jacquin.gainly.feature.profile.presentation.model.accountsettings.AccountSettingsUiState
