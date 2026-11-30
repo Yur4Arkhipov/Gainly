@@ -100,14 +100,20 @@ fun AccountSettingsScreen(
             },
             label = { Text("Новое имя") },
             singleLine = true,
-            modifier = Modifier.fillMaxWidth(),
+            isError = state.usernameError != null,
+            supportingText = {
+                state.usernameError?.let { error ->
+                    Text(text = error)
+                }
+            },
+            modifier = Modifier.fillMaxWidth()
         )
 
         Button(
             onClick = {
                 onEvent(AccountSettingsEvent.OnSaveNewUsernameClicked(state.newUsername))
             },
-            enabled = state.newUsername.isNotBlank(),
+            enabled = state.canSaveUsername,
             modifier = Modifier.fillMaxWidth()
         ) {
             Text("Сохранить изменения")

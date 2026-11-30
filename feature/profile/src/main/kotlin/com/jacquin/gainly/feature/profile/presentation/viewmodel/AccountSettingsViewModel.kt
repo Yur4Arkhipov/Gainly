@@ -45,7 +45,11 @@ class AccountSettingsViewModel @Inject constructor(
                 _uiState.update { it.copy(newUsername = event.newUsername) }
             }
 
-            is AccountSettingsEvent.OnSaveNewUsernameClicked -> changeUsername(event.newUsername)
+            is AccountSettingsEvent.OnSaveNewUsernameClicked -> {
+                if (_uiState.value.canSaveUsername) {
+                    changeUsername(event.newUsername)
+                }
+            }
         }
     }
 
@@ -70,12 +74,24 @@ class AccountSettingsViewModel @Inject constructor(
         viewModelScope.launch {
             when (val result = changeUsernameUseCase(newUsername)) {
                 is Result.Success -> {
-                    _uiState.update { it.copy(username = newUsername) }
-                    _effects.send(AccountSettingsEffect.ShowSnackbar("Username changed successfully"))
+                    _uiState.update {
+                        it.copy(
+                            username = newUsername,
+                            newUsername = ""
+                        )
+                    }
+
+                    _effects.send(
+                        AccountSettingsEffect.ShowSnackbar(
+                            "Username changed successfully"
+                        )
+                    )
                 }
                 is Result.Error -> {
                     val message = ErrorUiMapper.toMessage(result.error)
-                    _effects.send(AccountSettingsEffect.ShowSnackbar(message))
+                    _effects.send(
+                        AccountSettingsEffect.ShowSnackbar(message)
+                    )
                 }
             }
         }

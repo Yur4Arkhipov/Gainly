@@ -21,7 +21,7 @@ internal class ProfileNetworkDataSourceImpl @Inject constructor(
         return try {
             val request = ChangeUserNameRequestDto(newUsername)
             api.changeUsername(
-                accessToken = "Bearer $accessToken",
+                accessToken = accessToken,
                 request = request
             )
             Result.Success(Unit)
