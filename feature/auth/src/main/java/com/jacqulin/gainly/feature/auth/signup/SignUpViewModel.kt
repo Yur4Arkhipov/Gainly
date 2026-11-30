@@ -1,24 +1,24 @@
 package com.jacqulin.gainly.feature.auth.signup
 
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.jacqulin.gainly.core.domain.usecase.auth.api.SaveTokensUseCase
 import com.jacqulin.gainly.core.domain.usecase.auth.api.SendCodeToEmailUseCase
 import com.jacqulin.gainly.core.domain.usecase.auth.api.SignUpUseCase
 import com.jacqulin.gainly.core.domain.usecase.auth.api.VerifyCodeUseCase
-import com.jacqulin.gainly.core.model.AuthData
 import com.jacqulin.gainly.core.util.Result
-import com.jacqulin.gainly.core.util.UiState
 import com.jacqulin.gainly.core.util.errors.ErrorContext
 import com.jacqulin.gainly.core.util.errors.ErrorUiMapper
+import com.jacqulin.gainly.feature.auth.signup.model.SignUpUiState
 import com.jacqulin.gainly.feature.auth.signup.otp.OtpAction
 import com.jacqulin.gainly.feature.auth.signup.otp.OtpState
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.receiveAsFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -30,14 +30,25 @@ class SignUpViewModel @Inject constructor(
     private val verifyCodeUseCase: VerifyCodeUseCase
 ) : ViewModel() {
 
-    private val _uiState = MutableStateFlow<UiState<AuthData>>(UiState.Idle)
-    val uiState: StateFlow<UiState<AuthData>> = _uiState
+    private val _uiState = MutableStateFlow(SignUpUiState())
+    val uiState: StateFlow<SignUpUiState> = _uiState.asStateFlow()
 
-    var email by mutableStateOf("")
-    var password by mutableStateOf("")
+    private val _effects = Channel<SignUpEffect>(Channel.BUFFERED)
+    val effects = _effects.receiveAsFlow()
 
-    var otpState by mutableStateOf(OtpState())
-        private set
+    fun onEmailChange(email: String) {
+        _uiState.update { it.copy(email = email) }
+    }
+
+    fun onPasswordChange(password: String) {
+        _uiState.update { it.copy(password = password) }
+    }
+
+    fun onOtpDismiss() {
+        _uiState.update {
+            it.copy(isOtpVisible = false)
+        }
+    }
 
     fun onOtpAction(action: OtpAction) {
         when (action) {
@@ -45,45 +56,65 @@ class SignUpViewModel @Inject constructor(
                 enterNumber(action.number, action.index)
             }
             is OtpAction.OnChangeFieldFocused -> {
-                otpState = otpState.copy(focusedIndex = action.index)
+                _uiState.update { state ->
+                    state.copy(
+                        otpState = state.otpState.copy(
+                            focusedIndex = action.index
+                        )
+                    )
+                }
             }
             OtpAction.OnKeyboardBack -> {
-                val previousIndex = getPreviousFocusedIndex(otpState.focusedIndex)
-                otpState = otpState.copy(
-                    code = otpState.code.mapIndexed { index, number ->
-                        if (index == previousIndex) {
-                            null
-                        } else {
-                            number
-                        }
-                    },
-                    focusedIndex = previousIndex
-                )
+                _uiState.update { state ->
+                    val otp = state.otpState
+                    val previousIndex = getPreviousFocusedIndex(otp.focusedIndex)
+
+                    state.copy(
+                        otpState = otp.copy(
+                            code = otp.code.mapIndexed { index, number ->
+                                if (index == previousIndex) null else number
+                            },
+                            focusedIndex = previousIndex
+                        )
+                    )
+                }
             }
         }
     }
 
     private fun enterNumber(number: Int?, index: Int) {
-        val newCode = otpState.code.mapIndexed { currentIndex, currentNumber ->
-            if(currentIndex == index) number else currentNumber
+        val currentState = _uiState.value
+        val otp = currentState.otpState
+
+        val newCode = otp.code.mapIndexed { currentIndex, currentNumber ->
+            if (currentIndex == index) number else currentNumber
         }
+
         val wasNumberRemoved = number == null
         val allFilled = newCode.none { it == null }
 
-        otpState = otpState.copy(
-            code = newCode,
-            focusedIndex = if (wasNumberRemoved || otpState.code.getOrNull(index) != null) {
-                    otpState.focusedIndex
-                } else {
-                    getNextFocusedTextFieldIndex(
-                        currentCode = otpState.code,
-                        currentFocusedIndex = otpState.focusedIndex
-                    )
-                }
-        )
+        val newFocusedIndex = if (
+            wasNumberRemoved || otp.code.getOrNull(index) != null
+        ) {
+            otp.focusedIndex
+        } else {
+            getNextFocusedTextFieldIndex(
+                currentCode = newCode,
+                currentFocusedIndex = otp.focusedIndex
+            )
+        }
+
+        _uiState.update {
+            it.copy(
+                otpState = otp.copy(
+                    code = newCode,
+                    focusedIndex = newFocusedIndex
+                )
+            )
+        }
 
         if (allFilled) {
-            val enteredCode = newCode.joinToString("") { it.toString() }.toInt()
+            val enteredCode = newCode.joinToString("") { it.toString() }
             verifyCode(enteredCode)
         }
     }
@@ -96,11 +127,9 @@ class SignUpViewModel @Inject constructor(
         currentCode: List<Int?>,
         currentFocusedIndex: Int?
     ): Int? {
-        if(currentFocusedIndex == null) {
-            return null
-        }
+        if (currentFocusedIndex == null) return null
 
-        if(currentFocusedIndex == 4) {
+        if (currentFocusedIndex == currentCode.lastIndex) {
             return currentFocusedIndex
         }
 
@@ -114,77 +143,125 @@ class SignUpViewModel @Inject constructor(
         code: List<Int?>,
         currentFocusedIndex: Int
     ): Int {
-        code.forEachIndexed { index, number ->
-            if(index <= currentFocusedIndex) {
-                return@forEachIndexed
-            }
-            if(number == null) {
+        for (index in code.indices) {
+            if (index <= currentFocusedIndex) continue
+
+            if (code[index] == null) {
                 return index
             }
         }
+
         return currentFocusedIndex
     }
 
-    suspend fun sendCodeToEmail(): Boolean {
-        _uiState.value = UiState.Loading
-        return when (val result = sendCodeToEmailUseCase(email)) {
-            is Result.Success -> {
-                _uiState.value = UiState.Idle
-                true
+    fun sendCodeToEmail() {
+        val state = _uiState.value
+
+        if (!state.isFormValid || state.isSendingCode) return
+
+        viewModelScope.launch {
+            _uiState.update {
+                it.copy(isSendingCode = true)
             }
-            is Result.Error -> {
-                val message = ErrorUiMapper.toMessage(
-                    error = result.error,
-                    context = ErrorContext.SEND_CODE
-                )
-                _uiState.value = UiState.Error(message)
-                false
+
+            when (val result = sendCodeToEmailUseCase(state.email)) {
+                is Result.Success -> {
+                    _uiState.update {
+                        it.copy(
+                            isSendingCode = false,
+                            isOtpVisible = true,
+                            otpState = OtpState()
+                        )
+                    }
+                }
+
+                is Result.Error -> {
+                    _uiState.update {
+                        it.copy(isSendingCode = false)
+                    }
+
+                    val message = ErrorUiMapper.toMessage(
+                        error = result.error,
+                        context = ErrorContext.SEND_CODE
+                    )
+
+                    _effects.send(SignUpEffect.ShowSnackbar(message))
+                }
             }
         }
     }
 
-    fun verifyCode(code: Int) {
-        _uiState.value = UiState.Loading
+    fun verifyCode(code: String) {
+        val state = _uiState.value
+
+        if (state.isVerifyingCode || state.isSigningUp) return
+
         viewModelScope.launch {
-            when (val result = verifyCodeUseCase(email, code)) {
+            _uiState.update {
+                it.copy(
+                    isVerifyingCode = true,
+                    otpState = it.otpState.copy(isValid = false)
+                )
+            }
+
+            when (val result = verifyCodeUseCase(state.email, code.toInt())) {
                 is Result.Success -> {
-                    otpState = otpState.copy(isValid = true)
+                    _uiState.update {
+                        it.copy(
+                            isVerifyingCode = false,
+                            otpState = it.otpState.copy(isValid = true)
+                        )
+                    }
+
                     signUp()
                 }
+
                 is Result.Error -> {
+                    _uiState.update {
+                        it.copy(
+                            isVerifyingCode = false,
+                            otpState = it.otpState.copy(isValid = false)
+                        )
+                    }
+
                     val message = ErrorUiMapper.toMessage(
                         error = result.error,
                         context = ErrorContext.VERIFY_CODE
                     )
-                    _uiState.value = UiState.Error(message)
-                    otpState = otpState.copy(isValid = false)
+
+                    _effects.send(SignUpEffect.ShowSnackbar(message))
                 }
             }
         }
     }
 
-    fun isValidEmail(email: String): Boolean {
-        val emailRegex = "^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$"
-        return email.matches(emailRegex.toRegex())
-    }
+    private suspend fun signUp() {
+        val state = _uiState.value
 
-    fun isValidPassword(password: String): Boolean {
-        val passwordPattern = Regex("^[a-zA-Zа-яА-Я0-9]{6,}$")
-        return password.matches(passwordPattern)
-    }
+        _uiState.update {
+            it.copy(isSigningUp = true)
+        }
 
-    private fun signUp() {
-        _uiState.value = UiState.Loading
-        viewModelScope.launch {
-            when (val result = signUpUseCase(email, password)) {
-                is Result.Success -> {
-                    saveTokensUseCase(result.data)
-                    _uiState.value = UiState.Success(result.data)
+        when (val result = signUpUseCase(state.email, state.password)) {
+            is Result.Success -> {
+                saveTokensUseCase(result.data)
+
+                _uiState.update {
+                    it.copy(
+                        isSigningUp = false,
+                        isOtpVisible = false
+                    )
                 }
-                is Result.Error -> {
-                    val message = ErrorUiMapper.toMessage(result.error)
-                    _uiState.value = UiState.Error(message)
+            }
+
+            is Result.Error -> {
+                _uiState.update {
+                    it.copy(isSigningUp = false)
                 }
+
+                val message = ErrorUiMapper.toMessage(result.error)
+
+                _effects.send(SignUpEffect.ShowSnackbar(message))
             }
         }
     }

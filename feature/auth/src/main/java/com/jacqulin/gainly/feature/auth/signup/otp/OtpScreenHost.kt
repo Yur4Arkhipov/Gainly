@@ -11,26 +11,24 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.unit.dp
-import androidx.hilt.navigation.compose.hiltViewModel
-import com.jacqulin.gainly.feature.auth.signup.SignUpViewModel
 
 @Composable
 fun OtpScreenHost(
-    viewModel: SignUpViewModel = hiltViewModel(),
+    otpState: OtpState,
+    onOtpAction: (OtpAction) -> Unit
 ) {
-    val state = viewModel.otpState
-    val focusRequesters = remember { List(state.code.size) { FocusRequester() } }
+    val focusRequesters = remember { List(otpState.code.size) { FocusRequester() } }
     val focusManager = LocalFocusManager.current
     val keyboardManager = LocalSoftwareKeyboardController.current
 
-    LaunchedEffect(state.focusedIndex) {
-        state.focusedIndex?.let { index ->
+    LaunchedEffect(otpState.focusedIndex) {
+        otpState.focusedIndex?.let { index ->
             focusRequesters.getOrNull(index)?.requestFocus()
         }
     }
 
-    LaunchedEffect(state.code, keyboardManager) {
-        val allNumbersEntered = state.code.none { it == null }
+    LaunchedEffect(otpState.code, keyboardManager) {
+        val allNumbersEntered = otpState.code.none { it == null }
         if(allNumbersEntered) {
             focusRequesters.forEach {
                 it.freeFocus()
@@ -41,7 +39,7 @@ fun OtpScreenHost(
     }
 
     OtpScreen(
-        state = state,
+        state = otpState,
         focusRequesters = focusRequesters,
         onAction = { action ->
             when(action) {
@@ -52,7 +50,7 @@ fun OtpScreenHost(
                 }
                 else -> Unit
             }
-            viewModel.onOtpAction(action)
+            onOtpAction(action)
         },
         modifier = Modifier
             .fillMaxWidth()
