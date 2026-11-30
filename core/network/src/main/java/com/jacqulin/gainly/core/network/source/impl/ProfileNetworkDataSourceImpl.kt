@@ -40,4 +40,17 @@ internal class ProfileNetworkDataSourceImpl @Inject constructor(
             Result.Error(ErrorHandler.mapAppError(e))
         }
     }
+
+    override suspend fun deleteUser(
+        accessToken: String,
+        email: String
+    ): Result<Unit, AppError> {
+        return try {
+            api.deleteUser(accessToken, email)
+            Result.Success(Unit)
+        } catch (e: Exception) {
+            Result.Error(ErrorHandler.mapAppError(e))
+            return Result.Error(AppError.Unknown)
+        }
+    }
 }

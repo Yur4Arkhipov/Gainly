@@ -14,4 +14,9 @@ interface ProfileNetworkDataSource {
     suspend fun getUserInfo(
         accessToken: String
     ): Result<UserProfile, AppError>
+
+    suspend fun deleteUser(
+        accessToken: String,
+        email: String
+    ): Result<Unit, AppError>
 }
