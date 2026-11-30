@@ -1,11 +1,7 @@
 package com.jacqulin.gainly.feature.auth.signin
 
-import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -18,40 +14,32 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Snackbar
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavController
 import com.jacqulin.gainly.core.designsystem.R
-import com.jacqulin.gainly.core.designsystem.theme.GrayBackground
-import com.jacqulin.gainly.core.designsystem.theme.GrayHandleSelectedText
-import com.jacqulin.gainly.core.designsystem.theme.Red
-import com.jacqulin.gainly.core.designsystem.theme.White
-import com.jacqulin.gainly.core.designsystem.theme.onboardingCircularIndicatorGradient
+import com.jacqulin.gainly.core.designsystem.theme.LightBlackTextColor
+import com.jacqulin.gainly.core.designsystem.theme.VeryLightGrayColor
 import com.jacqulin.gainly.core.designsystem.theme.type.LocalCustomAuthTypography
 import com.jacqulin.gainly.core.util.UiState
 import com.jacqulin.gainly.core.util.auth.components.EmailTextField
 import com.jacqulin.gainly.core.util.auth.components.GradientButton
-import com.jacqulin.gainly.core.util.auth.components.GradientCircularLoadingIndicator
 import com.jacqulin.gainly.core.util.auth.components.PasswordTextField
-import com.jacqulin.gainly.feature.auth.signin.telegram.TelegramLoginSheet
+import com.jacqulin.gainly.feature.auth.signin.model.SignInEffect
 import com.jacqulin.gainly.feature.auth.signup.navigaion.SignUpRoute
 
 @Composable
@@ -60,16 +48,68 @@ fun SignInScreen(
     viewModel: SignInViewModel = hiltViewModel()
 ) {
     val uiState by viewModel.uiState.collectAsState()
+    val snackbarHostState = remember { SnackbarHostState() }
 
+    LaunchedEffect(Unit) {
+        viewModel.effects.collect { effect ->
+            when (effect) {
+                is SignInEffect.ShowSnackbar ->  {
+                    snackbarHostState.showSnackbar(
+                        message = effect.message
+                    )
+                }
+            }
+        }
+    }
+
+    Scaffold(
+        snackbarHost = {
+            SnackbarHost(hostState = snackbarHostState) { data ->
+                Snackbar(
+                    snackbarData = data,
+                    containerColor = VeryLightGrayColor,
+                    contentColor = LightBlackTextColor,
+                    shape = RoundedCornerShape(16.dp)
+                )
+            }
+        }
+    ) { innerPadding ->
+        SignInScreenContent(
+            login = viewModel.login,
+            password = viewModel.password,
+            isLoading = uiState is UiState.Loading,
+            onLoginChange = { viewModel.login = it },
+            onPasswordChange = { viewModel.password = it },
+            onSignInClick = {
+                viewModel.signIn(
+                    login = viewModel.login,
+                    password = viewModel.password
+                )
+            },
+            onRegisterClick = {
+                navController.navigate(SignUpRoute)
+            },
+            modifier = Modifier.padding(innerPadding)
+        )
+    }
+}
+
+@Composable
+fun SignInScreenContent(
+    login: String,
+    password: String,
+    isLoading: Boolean,
+    onLoginChange: (String) -> Unit,
+    onPasswordChange: (String) -> Unit,
+    onSignInClick: () -> Unit,
+    onRegisterClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
     val focusRequesterEmailTextField = remember { FocusRequester() }
     val focusRequesterPasswordTextField = remember { FocusRequester() }
 
-    val activity = LocalActivity.current // for get google token
-
-    var showTgBottomSheet by remember { mutableStateOf(false) }
-
     Box(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxSize()
             .padding(16.dp)
     ) {
@@ -78,6 +118,7 @@ fun SignInScreen(
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Spacer(modifier = Modifier.height(80.dp))
+
             Image(
                 painter = painterResource(R.drawable.logo),
                 contentDescription = null,
@@ -92,106 +133,31 @@ fun SignInScreen(
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             EmailTextField(
-                email = viewModel.login,
-                onEmailChange = { viewModel.login = it },
+                email = login,
+                onEmailChange = onLoginChange,
                 focusRequester = focusRequesterEmailTextField,
-                onNext = { focusRequesterPasswordTextField.requestFocus() }
+                onNext = {
+                    focusRequesterPasswordTextField.requestFocus()
+                }
             )
+
             Spacer(modifier = Modifier.height(8.dp))
+
             PasswordTextField(
-                password = viewModel.password,
-                onPasswordChange = { viewModel.password = it },
+                password = password,
+                onPasswordChange = onPasswordChange,
                 focusRequester = focusRequesterPasswordTextField
             )
+
             Spacer(modifier = Modifier.height(16.dp))
+
             GradientButton(
                 text = "Login",
-                onClick = {
-                    viewModel.signIn(
-                        login = viewModel.login,
-                        password = viewModel.password
-                    )
-                },
-                modifier = Modifier.fillMaxWidth()
+                onClick = onSignInClick,
+                modifier = Modifier.fillMaxWidth(),
+                enabled = !isLoading,
+                isLoading = isLoading
             )
-            Spacer(modifier = Modifier.height(30.dp))
-            DividerWithText("Or")
-            Spacer(modifier = Modifier.height(30.dp))
-            Row(
-               horizontalArrangement = Arrangement.Center
-            ) {
-                IconButton(
-                    onClick = {
-                        activity?.let { viewModel.signInWithGoogle(it) }
-                    },
-                    modifier = Modifier
-                        .size(60.dp)
-                        .background(
-                            color = White,
-                            shape = RoundedCornerShape(16.dp)
-                        )
-                        .border(
-                            width = 1.dp,
-                            color = GrayBackground,
-                            shape = RoundedCornerShape(16.dp)
-                        )
-                ) {
-                    Icon(
-                        painter = painterResource(id = R.drawable.ic_google),
-                        contentDescription = "Google Sign-In",
-                        tint = Color.Unspecified,
-                        modifier = Modifier.size(25.dp)
-                    )
-                }
-
-                Spacer(Modifier.width(10.dp))
-
-                IconButton(
-                    onClick = {
-                        showTgBottomSheet = true
-                    },
-                    modifier = Modifier
-                        .size(60.dp)
-                        .background(
-                            color = White,
-                            shape = RoundedCornerShape(16.dp)
-                        )
-                        .border(
-                            width = 1.dp,
-                            color = GrayBackground,
-                            shape = RoundedCornerShape(16.dp)
-                        )
-                ) {
-                    Icon(
-                        painter = painterResource(id = R.drawable.ic_telegram),
-                        contentDescription = "Telegram Sign-In",
-                        tint = Color.Unspecified,
-                        modifier = Modifier.size(34.dp)
-                    )
-                }
-            }
-
-            Spacer(Modifier.height(15.dp))
-
-            when (uiState) {
-                is UiState.Loading ->
-                    GradientCircularLoadingIndicator(
-                        strokeWidth = 4.dp,
-                        progressBrush = Brush.linearGradient(MaterialTheme.colorScheme.onboardingCircularIndicatorGradient),
-                        trackColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.2f),
-                        modifier = Modifier.size(36.dp)
-                    )
-                is UiState.Success -> Text("Login successful!", color = Color.Green)
-                is UiState.Error -> Text(
-                    text = (uiState as UiState.Error).message,
-                    color = Red,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 16.dp),
-                    textAlign = TextAlign.Center
-                )
-                else -> Unit
-            }
         }
 
         Row(
@@ -205,52 +171,16 @@ fun SignInScreen(
                 text = "Don't have an account?",
                 style = LocalCustomAuthTypography.current.text
             )
+
             Spacer(modifier = Modifier.width(4.dp))
+
             Text(
                 text = "Register",
                 style = LocalCustomAuthTypography.current.urlText,
                 modifier = Modifier.clickable {
-                    navController.navigate(SignUpRoute)
+                    onRegisterClick()
                 }
             )
         }
-    }
-
-    if (showTgBottomSheet) {
-        TelegramLoginSheet(
-            onAuthAccess = { json ->
-                viewModel.signInWithTelegram(json)
-                showTgBottomSheet = false
-            },
-            onDismissRequest = { showTgBottomSheet = false }
-        )
-    }
-}
-
-@Composable
-fun DividerWithText(
-    text: String,
-    modifier: Modifier = Modifier
-) {
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        modifier = modifier.fillMaxWidth()
-    ) {
-        Modifier.weight(1f)
-        HorizontalDivider(
-            modifier = Modifier.weight(1f),
-            thickness = 1.dp,
-            color = GrayBackground
-        )
-        Text(
-            text = text,
-            modifier = Modifier.padding(horizontal = 8.dp),
-            color = GrayHandleSelectedText
-        )
-        HorizontalDivider(
-            modifier = Modifier.weight(1f),
-            thickness = 1.dp,
-            color = GrayBackground
-        )
     }
 }

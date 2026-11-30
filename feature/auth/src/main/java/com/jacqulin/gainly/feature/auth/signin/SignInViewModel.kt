@@ -16,9 +16,12 @@ import com.jacqulin.gainly.core.model.AuthData
 import com.jacqulin.gainly.core.util.Result
 import com.jacqulin.gainly.core.util.UiState
 import com.jacqulin.gainly.core.util.errors.ErrorUiMapper
+import com.jacqulin.gainly.feature.auth.signin.model.SignInEffect
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -34,20 +37,27 @@ class SignInViewModel @Inject constructor(
     private val _uiState = MutableStateFlow<UiState<AuthData>>(UiState.Idle)
     val uiState: StateFlow<UiState<AuthData>> = _uiState
 
+    private val _effects = Channel<SignInEffect>(Channel.BUFFERED)
+    val effects = _effects.receiveAsFlow()
+
     var login by mutableStateOf("")
     var password by mutableStateOf("")
 
     fun signIn(login: String, password: String) {
         _uiState.value = UiState.Loading
+
         viewModelScope.launch {
             when (val result = signInUseCase(login, password)) {
                 is Result.Success -> {
                     saveTokensUseCase(result.data)
                     _uiState.value = UiState.Success(result.data)
                 }
+
                 is Result.Error -> {
+                    _uiState.value = UiState.Idle
+
                     val message = ErrorUiMapper.toMessage(result.error)
-                    _uiState.value = UiState.Error(message)
+                    _effects.send(SignInEffect.ShowSnackbar(message))
                 }
             }
         }
