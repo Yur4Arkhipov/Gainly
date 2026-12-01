@@ -21,7 +21,7 @@ internal class ProfileNetworkDataSourceImpl @Inject constructor(
         return try {
             val request = ChangeUserNameRequestDto(newUsername)
             api.changeUsername(
-                accessToken = "Bearer $accessToken",
+                accessToken = accessToken,
                 request = request
             )
             Result.Success(Unit)
@@ -38,6 +38,19 @@ internal class ProfileNetworkDataSourceImpl @Inject constructor(
             Result.Success(response.toDomain())
         } catch (e: Exception) {
             Result.Error(ErrorHandler.mapAppError(e))
+        }
+    }
+
+    override suspend fun deleteUser(
+        accessToken: String,
+        email: String
+    ): Result<Unit, AppError> {
+        return try {
+            api.deleteUser(accessToken, email)
+            Result.Success(Unit)
+        } catch (e: Exception) {
+            Result.Error(ErrorHandler.mapAppError(e))
+            return Result.Error(AppError.Unknown)
         }
     }
 }

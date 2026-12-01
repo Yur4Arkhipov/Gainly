@@ -5,7 +5,10 @@ import androidx.lifecycle.viewModelScope
 import com.jacquin.gainly.feature.profile.presentation.model.accountsettings.AccountSettingsEffect
 import com.jacquin.gainly.feature.profile.presentation.model.accountsettings.AccountSettingsEvent
 import com.jacquin.gainly.feature.profile.presentation.model.accountsettings.AccountSettingsUiState
+import com.jacqulin.gainly.core.domain.usecase.auth.api.ClearTokensUseCase
+import com.jacqulin.gainly.core.domain.usecase.auth.api.LogoutUseCase
 import com.jacqulin.gainly.core.domain.usecase.profile.ChangeUsernameUseCase
+import com.jacqulin.gainly.core.domain.usecase.profile.DeleteAccountUseCase
 import com.jacqulin.gainly.core.domain.usecase.profile.GetUserProfileInfoUseCase
 import com.jacqulin.gainly.core.util.Result
 import com.jacqulin.gainly.core.util.errors.ErrorUiMapper
@@ -21,7 +24,10 @@ import javax.inject.Inject
 @HiltViewModel
 class AccountSettingsViewModel @Inject constructor(
     private val getUserProfileInfoUseCase: GetUserProfileInfoUseCase,
-    private val changeUsernameUseCase: ChangeUsernameUseCase
+    private val changeUsernameUseCase: ChangeUsernameUseCase,
+    private val deleteAccountUseCase: DeleteAccountUseCase,
+    private val logoutUseCase: LogoutUseCase,
+    private val clearTokensUseCase: ClearTokensUseCase,
 ) : ViewModel() {
     private val _uiState = MutableStateFlow(AccountSettingsUiState())
     val uiState = _uiState.asStateFlow()
@@ -45,7 +51,13 @@ class AccountSettingsViewModel @Inject constructor(
                 _uiState.update { it.copy(newUsername = event.newUsername) }
             }
 
-            is AccountSettingsEvent.OnSaveNewUsernameClicked -> changeUsername(event.newUsername)
+            is AccountSettingsEvent.OnSaveNewUsernameClicked -> {
+                if (_uiState.value.canSaveUsername) {
+                    changeUsername(event.newUsername)
+                }
+            }
+
+            is AccountSettingsEvent.OnDeleteAccountClicked -> deleteAccount()
         }
     }
 
@@ -54,7 +66,10 @@ class AccountSettingsViewModel @Inject constructor(
             when (val result = getUserProfileInfoUseCase()) {
                 is Result.Success -> {
                     _uiState.update {
-                        it.copy(username = result.data.nickname)
+                        it.copy(
+                            username = result.data.nickname,
+                            email = result.data.email
+                        )
                     }
                 }
 
@@ -70,10 +85,61 @@ class AccountSettingsViewModel @Inject constructor(
         viewModelScope.launch {
             when (val result = changeUsernameUseCase(newUsername)) {
                 is Result.Success -> {
-                    _uiState.update { it.copy(username = newUsername) }
-                    _effects.send(AccountSettingsEffect.ShowSnackbar("Username changed successfully"))
+                    _uiState.update {
+                        it.copy(
+                            username = newUsername,
+                            newUsername = ""
+                        )
+                    }
+
+                    _effects.send(
+                        AccountSettingsEffect.ShowSnackbar(
+                            "Username changed successfully"
+                        )
+                    )
                 }
                 is Result.Error -> {
+                    val message = ErrorUiMapper.toMessage(result.error)
+                    _effects.send(
+                        AccountSettingsEffect.ShowSnackbar(message)
+                    )
+                }
+            }
+        }
+    }
+
+    private fun deleteAccount() {
+        viewModelScope.launch {
+            val email = _uiState.value.email
+
+            when (val result = deleteAccountUseCase(email)) {
+                is Result.Success -> {
+                    _effects.send(
+                        AccountSettingsEffect.ShowSnackbar(
+                            "Аккаунт удален"
+                        )
+                    )
+                    signOut()
+                }
+                is Result.Error -> {
+                    val message = ErrorUiMapper.toMessage(result.error)
+                    _effects.send(
+                        AccountSettingsEffect.ShowSnackbar(message)
+                    )
+                }
+            }
+        }
+    }
+
+    private fun signOut() {
+        viewModelScope.launch {
+            when (val result = logoutUseCase()) {
+                is Result.Success -> {
+                    clearTokensUseCase()
+                    _effects.send(AccountSettingsEffect.ShowSnackbar("Signed out successfully"))
+                }
+                is Result.Error -> {
+                    clearTokensUseCase()
                     val message = ErrorUiMapper.toMessage(result.error)
                     _effects.send(AccountSettingsEffect.ShowSnackbar(message))
                 }

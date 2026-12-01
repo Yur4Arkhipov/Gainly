@@ -1,4 +1,4 @@
-package com.jacqulin.gainly.feature.onboarding
+package com.jacqulin.gainly.feature.onboarding.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -59,7 +59,8 @@ fun OnboardingNextButton(
                 else
                     painterResource(R.drawable.ic_right_arrow),
                 contentDescription = if (isLastPage) "Finish" else "Next",
-                tint = White
+                tint = White,
+                modifier = Modifier.size(20.dp)
             )
         }
     }
@@ -77,4 +78,3 @@ fun OnboardingNextButtonPreview() {
         )
     }
 }
-

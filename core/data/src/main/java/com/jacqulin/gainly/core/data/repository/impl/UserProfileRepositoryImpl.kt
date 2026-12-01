@@ -20,4 +20,11 @@ internal class UserProfileRepositoryImpl(
     ): Result<Unit, AppError> {
         return network.changeUsername(accessToken, newUsername)
     }
+
+    override suspend fun deleteUser(
+        accessToken: String,
+        email: String
+    ): Result<Unit, AppError> {
+        return network.deleteUser(accessToken, email)
+    }
 }

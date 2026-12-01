@@ -83,7 +83,9 @@ val md_theme_dark_outlineVariant = Color(0xFF45464f)
 val md_theme_dark_scrim = Color(0xFF000000)
 
 
-val OnboardingTextColor = Color(0xFF181818)
+val OnboardingTitleTextColor = Color(0xFF181818)
+val OnboardingDescriptionTextColor = Color(0xFF414141)
+
 val Red = Color(0xFFFF0000)
 val GrayBackground = Color(0xFFEFEFEF)
 val GrayText = Color(0xFF636363)

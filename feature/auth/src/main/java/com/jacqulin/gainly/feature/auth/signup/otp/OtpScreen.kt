@@ -8,29 +8,18 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.hilt.navigation.compose.hiltViewModel
-import com.jacqulin.gainly.core.designsystem.theme.Red
-import com.jacqulin.gainly.core.designsystem.theme.onboardingCircularIndicatorGradient
 import com.jacqulin.gainly.core.designsystem.theme.type.LocalCustomAuthTypography
-import com.jacqulin.gainly.core.util.UiState
-import com.jacqulin.gainly.core.util.auth.components.GradientCircularLoadingIndicator
-import com.jacqulin.gainly.feature.auth.signup.SignUpViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -39,10 +28,7 @@ fun OtpScreen(
     focusRequesters: List<FocusRequester>,
     onAction: (OtpAction) -> Unit,
     modifier: Modifier = Modifier,
-    viewModel: SignUpViewModel = hiltViewModel()
 ) {
-    val uiState by viewModel.uiState.collectAsState()
-
     Box(
         modifier = modifier
             .fillMaxSize(),
@@ -82,21 +68,13 @@ fun OtpScreen(
                     )
                 }
             }
-            Spacer(Modifier.height(20.dp))
-            when (uiState) {
-                is UiState.Loading ->
-                    GradientCircularLoadingIndicator(
-                        strokeWidth = 4.dp,
-                        progressBrush = Brush.linearGradient(MaterialTheme.colorScheme.onboardingCircularIndicatorGradient),
-                        trackColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.2f),
-                        modifier = Modifier.size(36.dp)
-                    )
-                is UiState.Success -> Text("Register successful!", color = Color.Green)
-                is UiState.Error -> Text(
-                    (uiState as UiState.Error).message,
-                    color = Red
+
+            if (state.isValid == false) {
+                Text(
+                    text = "Неверный код",
+                    style = LocalCustomAuthTypography.current.passwordInputHint,
+                    modifier = Modifier.padding(top = 4.dp)
                 )
-                else -> Unit
             }
         }
     }

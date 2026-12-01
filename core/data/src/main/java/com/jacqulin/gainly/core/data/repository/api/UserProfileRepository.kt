@@ -13,4 +13,9 @@ interface UserProfileRepository {
         accessToken: String,
         newUsername: String,
     ): Result<Unit, AppError>
+
+    suspend fun deleteUser(
+        accessToken: String,
+        email: String,
+    ): Result<Unit, AppError>
 }

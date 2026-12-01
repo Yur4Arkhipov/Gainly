@@ -144,7 +144,7 @@ fun AddFriendsScreenContent(
                             isAddFriendsScreen = true,
                             isPendingUser = false,
                             onAddClick = {
-                                onEvent(AddFriendsEvent.SendFriendRequest(user.userId))
+                                onEvent(AddFriendsEvent.SendFriendRequest(user.username))
                             }
                         )
                     }

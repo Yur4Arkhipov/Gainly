@@ -5,7 +5,8 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import com.jacqulin.gainly.core.designsystem.theme.GainlyFontFamily
-import com.jacqulin.gainly.core.designsystem.theme.OnboardingTextColor
+import com.jacqulin.gainly.core.designsystem.theme.OnboardingDescriptionTextColor
+import com.jacqulin.gainly.core.designsystem.theme.OnboardingTitleTextColor
 
 data class CustomOnboardingTypography(
     val onboardingTitle: TextStyle,
@@ -17,14 +18,15 @@ val LocalCustomOnboardingTypography = staticCompositionLocalOf {
         onboardingTitle = TextStyle(
             fontFamily = GainlyFontFamily,
             fontWeight = FontWeight.W700,
-            color = OnboardingTextColor,
-            fontSize = 32.sp,
+            color = OnboardingTitleTextColor,
+            fontSize = 24.sp,
         ),
         onboardingDescription = TextStyle(
             fontFamily = GainlyFontFamily,
             fontWeight = FontWeight.W400,
-            color = OnboardingTextColor,
-            fontSize = 16.sp,
+            color = OnboardingDescriptionTextColor,
+            fontSize = 14.sp,
+            lineHeight = 18.sp,
         ),
     )
 }
