@@ -22,5 +22,5 @@
 
 # Retrofit uses Gson reflection for these API models. Keep their field names
 # stable so release obfuscation does not change the JSON sent to the backend.
--keep class com.jacqulin.gainly.core.data.remote.dto.** { *; }
--keep class com.jacqulin.gainly.core.domain.model.** { *; }
+-keep class com.jacqulin.gainly.core.network.dto.** { *; }
+-keep class com.jacqulin.gainly.core.model.** { *; }
